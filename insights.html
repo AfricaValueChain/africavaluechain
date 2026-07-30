@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insights | Africa Value Chain</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ===== INSIGHTS PAGE STYLES ===== */
+        .blog-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e8ecf1;
+        }
+        .blog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 100, 0, 0.15);
+        }
+        .blog-card .card-icon {
+            height: 140px;
+            background: linear-gradient(135deg, #e6f4e6, #c8e6c8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #006400;
+        }
+        .blog-card .card-body {
+            padding: 25px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .blog-card .card-body .category-tag {
+            display: inline-block;
+            background: #e6f4e6;
+            color: #006400;
+            font-size: 0.8rem;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            font-weight: 600;
+            align-self: flex-start;
+        }
+        .blog-card .card-body h3 {
+            font-size: 1.2rem;
+            color: #004d00;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        .blog-card .card-body .meta {
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 12px;
+        }
+        .blog-card .card-body p {
+            color: #555;
+            line-height: 1.7;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            flex: 1;
+        }
+        .blog-card .card-body .read-more-btn {
+            background: none;
+            border: none;
+            color: #006400;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0;
+            font-size: 0.95rem;
+            text-align: left;
+            transition: color 0.3s;
+        }
+        .blog-card .card-body .read-more-btn:hover {
+            color: #004d00;
+            text-decoration: underline;
+        }
+
+        /* ===== FULL ARTICLE VIEW ===== */
+        #full-article-view {
+            display: none;
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 50px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        #full-article-view #back-to-list {
+            background: none;
+            border: none;
+            color: #006400;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-bottom: 25px;
+            padding: 0;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        #full-article-view #back-to-list:hover {
+            text-decoration: underline;
+        }
+        #full-article-view .full-article-meta {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        #full-article-view .full-article-content h2 {
+            color: #004d00;
+            margin: 25px 0 15px;
+        }
+        #full-article-view .full-article-content h3 {
+            color: #004d00;
+            margin: 20px 0 12px;
+        }
+        #full-article-view .full-article-content h4 {
+            color: #004d00;
+            margin: 18px 0 10px;
+        }
+        #full-article-view .full-article-content p {
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        #full-article-view .full-article-content ul,
+        #full-article-view .full-article-content ol {
+            margin: 10px 0 20px;
+            padding-left: 25px;
+            line-height: 1.8;
+        }
+        #full-article-view .full-article-content blockquote {
+            border-left: 4px solid #006400;
+            padding-left: 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #555;
+        }
+        #full-article-view .full-article-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+        #full-article-view .full-article-content table th,
+        #full-article-view .full-article-content table td {
+            border: 1px solid #ddd;
+            padding: 10px 12px;
+            text-align: left;
+        }
+        #full-article-view .full-article-content table th {
+            background: #e6f4e6;
+            font-weight: 600;
+        }
+        #full-article-view .full-article-content hr {
+            border: none;
+            border-top: 2px solid #e6f4e6;
+            margin: 30px 0;
+        }
+
+        /* ===== FILTER BUTTONS ===== */
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        .filter-btn {
+            background: #f0f0f0;
+            border: none;
+            color: #333;
+            font-size: 0.9rem;
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        .filter-btn:hover {
+            background: #c8e6c8;
+            transform: translateY(-2px);
+        }
+        .filter-btn.active {
+            background: #006400;
+            color: white;
+        }
+        .active-category-display {
+            text-align: center;
+            margin: 15px 0 30px;
+            font-size: 1rem;
+            color: #666;
+        }
+        .active-category-display strong {
+            color: #006400;
+        }
+        .clear-filter-btn {
+            background: none;
+            border: none;
+            color: #006400;
+            cursor: pointer;
+            text-decoration: underline;
+            margin-left: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* ===== SOCIAL ICONS ===== */
+        .social-icon-footer {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            color: #aaa;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 700;
+        }
+        .social-icon-footer:hover {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            transform: translateY(-3px);
+        }
+        .social-icon-footer.linkedin:hover { background: #0077B5; }
+        .social-icon-footer.x:hover { background: #000000; }
+        .social-icon-footer.youtube:hover { background: #FF0000; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            #full-article-view {
+                padding: 25px;
+            }
+            .blog-card .card-icon {
+                height: 100px;
+                font-size: 3rem;
+            }
+            .filter-buttons {
+                gap: 6px;
+            }
+            .filter-btn {
+                font-size: 0.8rem;
+                padding: 6px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav>
+        <div class="nav-container container">
+            <div class="logo">
+                <img src="africa.png" alt="Africa Value Chain Logo" class="logo-nav">
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="insights.html" class="active">Insights</a></li>
+                <li><a href="elearning.html">E-Learning</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="mobile-menu" id="mobileMenu">☰</div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" style="min-height:40vh;">
+        <div class="container hero-content">
+            <h1>Insights</h1>
+            <p>Practical knowledge, thought leadership &amp; actionable insights for African supply chains</p>
+        </div>
+    </section>
+
+    <!-- ===== CATEGORY FILTERS ===== -->
+    <section class="section" style="padding-bottom: 0;">
+        <div class="container">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-category="all">📋 All Articles</button>
+                <button class="filter-btn" data-category="Carbon Accounting">🌍 Carbon Accounting</button>
+                <button class="filter-btn" data-category="Supply Chain">🔗 Supply Chain</button>
+                <button class="filter-btn" data-category="ESG">📊 ESG</button>
+                <button class="filter-btn" data-category="Sustainability">🌱 Sustainability</button>
+                <button class="filter-btn" data-category="Risk Management">⚠️ Risk Management</button>
+                <button class="filter-btn" data-category="Logistics">🚚 Logistics</button>
+            </div>
+            <div class="active-category-display" id="activeCategoryDisplay">
+                Showing <strong>All Articles</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ARTICLES GRID ===== -->
+    <section class="section" style="padding-top: 20px;" id="articlesSection">
+        <div class="container">
+            <div id="articlesContainer" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 30px;"></div>
+        </div>
+    </section>
+
+    <!-- ===== FULL ARTICLE VIEW ===== -->
+    <section class="section" id="fullArticleView">
+        <div class="container">
+            <div id="fullArticleViewInner">
+                <button id="backToList">← Back to all articles</button>
+                <div id="fullArticleContent"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="section" style="background-color: #006400; color: white; text-align: center;">
+        <div class="container">
+            <h2 style="color: white;">Stay Updated</h2>
+            <p style="font-size: 1.2rem; max-width: 600px; margin: 20px auto;">
+                Get the latest articles, case studies, and practical tools delivered to your inbox.
+            </p>
+            <a href="contact.html" class="btn-white">Subscribe to Our Newsletter</a>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 50px;">
+                <div>
+                    <img src="africa.png" alt="Africa Value Chain" style="height: 48px; width: auto; margin-bottom: 15px;">
+                    <p>Simplifying sustainability and supply chain excellence across Africa.</p>
+                </div>
+                <div>
+                    <h4 style="color: #90ee90; margin-bottom: 18px;">Quick Links</h4>
+                    <ul style="list-style: none; padding: 0; line-height: 2.4;">
+                        <li><a href="index.html" style="color:#ddd; text-decoration:none;">Home</a></li>
+                        <li><a href="about.html" style="color:#ddd; text-decoration:none;">About</a></li>
+                        <li><a href="services.html" style="color:#ddd; text-decoration:none;">Services</a></li>
+                        <li><a href="insights.html" style="color:#ddd; text-decoration:none;">Insights</a></li>
+                        <li><a href="elearning.html" style="color:#ddd; text-decoration:none;">E-Learning</a></li>
+                        <li><a href="contact.html" style="color:#ddd; text-decoration:none;">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: #90ee90; margin-bottom: 18px;">Contact Us</h4>
+                    <p>📍 Mombasa, Kenya</p>
+                    <p><a href="mailto:africavaluechain@gmail.com" style="color:#ddd; text-decoration:none;">africavaluechain@gmail.com</a></p>
+                </div>
+                <div>
+                    <h4 style="color: #90ee90; margin-bottom: 18px;">Connect With Us</h4>
+                    <div style="display: flex; gap: 12px; font-size: 1.2rem; flex-wrap: wrap;">
+                        <a href="https://www.linkedin.com/in/ninsiima-desire-895103161" target="_blank" rel="noopener noreferrer" class="social-icon-footer linkedin" title="LinkedIn">
+                            <span>in</span>
+                        </a>
+                        <a href="https://x.com/Africa_2026" target="_blank" rel="noopener noreferrer" class="social-icon-footer x" title="X">
+                            <span>𝕏</span>
+                        </a>
+                        <a href="https://youtube.com/@AfricaValueChain" target="_blank" rel="noopener noreferrer" class="social-icon-footer youtube" title="YouTube">
+                            <span>▶</span>
+                        </a>
+                    </div>
+                    <p style="color: #888; font-size: 0.85rem; margin-top: 15px;">
+                        Subscribe for practical supply chain insights.
+                    </p>
+                </div>
+            </div>
+            <div style="text-align:center; padding-top:25px; border-top:1px solid #1a5c1a; font-size:0.9rem;">
+                © 2026 Africa Value Chain. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script>
+        // ============================================================
+        // MOBILE MENU TOGGLE
+        // ============================================================
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navLinks = document.getElementById('navLinks');
+        if (mobileMenu && navLinks) {
+            mobileMenu.addEventListener('click', () => navLinks.classList.toggle('active'));
+        }
+
+        // ============================================================
+        // ARTICLE DATA (NO IMAGES)
+        // ============================================================
+        const articles = [
+            {
+                id: 10,
+                title: "The New Geopolitical Reality: When Nations Weaponize Trade Routes",
+                category: "Risk Management",
+                readTime: "10 min read",
+                date: "July 15, 2026",
+                excerpt: "The Strait of Hormuz closure has exposed a fundamental shift—geography is now a weapon. Here's how supply chain professionals can navigate the chokepoint era.",
+                icon: "⚓",
+                content: `<h2>The New Geopolitical Reality: When Nations Weaponize Trade Routes</h2>
+                    <p><strong>A Supply Chain Professional's Guide to Navigating the Chokepoint Era</strong></p>
+                    <p>On July 15, 2026, Iran's Islamic Revolutionary Guard Corps (IRGC) issued a warning that sent shockwaves through global markets: <em>"Regional energy exports are either shared by all, or denied to all."</em></p>
+                    <p>For supply chain professionals, this represents a fundamental shift. The Strait of Hormuz—which carried approximately one-fifth of the world's daily oil and natural gas shipments before the conflict—has become a weapon.</p>
+                    <h3>The Weaponization of Geography</h3>
+                    <p>The International Institute for Strategic Studies describes this as the <strong>"return of geography"</strong>—straits like Hormuz, Bab el-Mandeb, and Taiwan are no longer mere passages but strategic levers of geopolitical power.</p>
+                    <h3>The AAR Framework</h3>
+                    <p>The academic literature has developed a framework that addresses exactly this challenge: <strong>Anticipatory, Adaptive, and Reconfigurable (AAR) capabilities.</strong></p>`
+            },
+            {
+                id: 9,
+                title: "Preparing for the New Era of Value Chain Emissions",
+                category: "Carbon Accounting",
+                readTime: "5 min read",
+                date: "May 7, 2026",
+                excerpt: "The GHG Protocol Scope 3 standard is undergoing its biggest revision since 2011. A 95% completeness threshold, mandatory data quality tiers, and new Category 16 are coming.",
+                icon: "📊",
+                content: `<h2>Preparing for the New Era of Value Chain Emissions</h2>
+                    <h3>A Transformative Update is Underway</h3>
+                    <p>The Greenhouse Gas (GHG) Protocol Corporate Value Chain (Scope 3) Standard is undergoing its most significant revision since its launch in 2011.</p>
+                    <h3>The 95% Completeness Threshold</h3>
+                    <p>The proposal would require that a company <strong>report at least 95% of its total required Scope 3 emissions</strong> to be considered in conformance with the standard.</p>`
+            },
+            {
+                id: 8,
+                title: "The Industrial Architect: Engineering a Fortress Business in Volatile Markets",
+                category: "Supply Chain",
+                readTime: "7 min read",
+                date: "April 25, 2026",
+                excerpt: "How Aliko Dangote turned systemic weaknesses into proprietary strengths—and what African businesses can learn about building resilient operations.",
+                icon: "🏭",
+                content: `<h2>The Industrial Architect: Engineering a Fortress Business in Volatile Markets</h2>
+                    <p><strong>By Ninsiima Desire, Industrial and Management Engineer</strong></p>
+                    <p>In the world of global commerce, Aliko Dangote's name is synonymous with industrial dominance. His journey provides a master class in <strong>"contextual strategy"</strong>—the art of re-engineering a business environment to survive where others fail.</p>
+                    <h3>The Diagnostic of Failure</h3>
+                    <p>These failures revealed a fundamental truth: the <strong>"Plug-and-Play" fallacy</strong>.</p>
+                    <h3>Building the Fortress: Forced Backward Integration</h3>
+                    <p>Instead of importing finished goods, Dangote began controlling the entire value chain.</p>`
+            },
+            {
+                id: 7,
+                title: "Why Your Supply Chain Dashboard Lies to You (And Why Your Carbon Numbers Are Worse)",
+                category: "Carbon Accounting",
+                readTime: "8 min read",
+                date: "April 20, 2026",
+                excerpt: "Building the dashboard is easy. Aligning it to physical movement of goods—and carbon impact—is where real work lives. An industrial engineer's diagnostic.",
+                icon: "📊",
+                content: `<h2>Why Your Supply Chain Dashboard Lies to You</h2>
+                    <p><strong>By Ninsiima Desire, Industrial and Management Engineer</strong></p>
+                    <p>In my consulting work with operations and supply chain leaders, I encounter a recurring nightmare. The stakes are measured in <strong>inventory dollars, missed shipments, factory downtime—and increasingly, tons of CO₂e.</strong></p>
+                    <h3>The Diagnosis</h3>
+                    <ul>
+                        <li><strong>The Operational Definition Gap:</strong> The metric was defined in the boardroom, not in the aisle.</li>
+                        <li><strong>The Visibility Black Hole:</strong> The Enterprise-3PL Boundary creates data gaps.</li>
+                        <li><strong>Rework is Seen as Failure:</strong> The first version of a report is never final.</li>
+                    </ul>`
+            },
+            {
+                id: 6,
+                title: "Demystifying Carbon Accounting: A Practical Guide for African Businesses",
+                category: "Carbon Accounting",
+                readTime: "9 min read",
+                date: "April 16, 2026",
+                excerpt: "Carbon accounting is becoming a business requirement. Here's what African SMEs need to know to get started without getting overwhelmed.",
+                icon: "🌍",
+                content: `<h2>Demystifying Carbon Accounting: A Practical Guide for African Businesses</h2>
+                    <h3>Introduction: Why Carbon Accounting Matters to Your Business</h3>
+                    <p>Carbon accounting is the process of measuring how much greenhouse gas your business activities release into the atmosphere.</p>
+                    <h3>The Three Scopes</h3>
+                    <ul>
+                        <li><strong>Scope 1:</strong> Direct emissions from sources you own or control.</li>
+                        <li><strong>Scope 2:</strong> Indirect emissions from the electricity you buy.</li>
+                        <li><strong>Scope 3:</strong> All other indirect emissions in your value chain.</li>
+                    </ul>`
+            },
+            {
+                id: 5,
+                title: "Understanding the Role of Logistics in a Business Environment",
+                category: "Logistics",
+                readTime: "8 min read",
+                date: "April 16, 2026",
+                excerpt: "Logistics is more than just moving goods. It affects your costs, customer satisfaction, and profitability. Here's what every East African business owner needs to know.",
+                icon: "🚚",
+                content: `<h2>Understanding the Role of Logistics in a Business Environment</h2>
+                    <h3>Introduction: The Invisible Giant</h3>
+                    <p>Logistics is the invisible giant that determines whether a company makes profit or loss, whether customers stay loyal or leave, and whether a business grows or stagnates.</p>
+                    <h3>What Is Logistics? A Simple Definition</h3>
+                    <p>Logistics is the management of the flow of goods, information, and money from the point of origin to the point of consumption.</p>`
+            },
+            {
+                id: 4,
+                title: "The Strait of Hormuz Crisis: How Global Chokepoint Disruptions Are Now Biting East African Supply Chains",
+                category: "Risk Management",
+                readTime: "10 min read",
+                date: "April 15, 2026",
+                excerpt: "The narrow waterway between Iran and Oman is causing fuel spikes, container shortages, and delayed industrial inputs across Kenya, Uganda, and Tanzania.",
+                icon: "⛵",
+                content: `<h2>The Strait of Hormuz Crisis</h2>
+                    <h3>Introduction: A Crisis Far Away, But Felt at Home</h3>
+                    <p>When most East Africans think of supply chain disruptions, they imagine congested ports in Mombasa or Dar es Salaam. Few wake up worrying about a narrow stretch of water called the <strong>Strait of Hormuz</strong>.</p>
+                    <h3>What Is the Strait of Hormuz?</h3>
+                    <p>The Strait of Hormuz is a 33-kilometer-wide passage connecting the Persian Gulf to the Gulf of Oman and the Indian Ocean.</p>`
+            },
+            {
+                id: 3,
+                title: "Root Cause Analysis: Preventing Supply Chain Disruptions in Africa",
+                category: "Sustainability",
+                readTime: "7 min read",
+                date: "March 30, 2026",
+                excerpt: "Real case studies and simple tools you can use today to build more resilient operations.",
+                icon: "🌱",
+                content: `<h2>Root Cause Analysis: Preventing Supply Chain Disruptions in Africa</h2>
+                    <p>When a shipment is delayed or a warehouse runs empty, most companies fix the symptom (rush order) but ignore the underlying cause. Root Cause Analysis (RCA) changes that.</p>
+                    <h3>A Real Case: Fertilizer Shortage in Uganda</h3>
+                    <p>A distributor kept facing stockouts before planting season. Using the "5 Whys" technique, they discovered the root cause.</p>`
+            },
+            {
+                id: 2,
+                title: "ESG Reporting Simplified: What African SMEs Need to Know",
+                category: "ESG",
+                readTime: "5 min read",
+                date: "April 5, 2026",
+                excerpt: "Practical steps to start your ESG journey without getting overwhelmed by complex frameworks.",
+                icon: "📉",
+                content: `<h2>ESG Reporting Simplified: What African SMEs Need to Know</h2>
+                    <h3>Start Small, Think Practical</h3>
+                    <ul>
+                        <li><strong>Environmental:</strong> Track your monthly electricity and water usage.</li>
+                        <li><strong>Social:</strong> Record employee training hours and safety incidents.</li>
+                        <li><strong>Governance:</strong> Document your board structure and anti-corruption policies.</li>
+                    </ul>`
+            },
+            {
+                id: 1,
+                title: "The Future of Inventory Management in East African Ports",
+                category: "Supply Chain",
+                readTime: "6 min read",
+                date: "April 8, 2026",
+                excerpt: "How digital tools and better forecasting can reduce stockouts and overstocking in African logistics.",
+                icon: "🔗",
+                content: `<h2>The Future of Inventory Management in East African Ports</h2>
+                    <p>East African ports, particularly Mombasa and Dar es Salaam, handle over 80% of the region's trade. Yet, inefficiencies in inventory management lead to chronic stockouts or costly overstocking.</p>
+                    <h3>Digital Tools Making a Difference</h3>
+                    <p>Cloud-based inventory systems, RFID tracking, and predictive analytics are now accessible even for mid-sized logistics firms.</p>`
+            }
+        ];
+
+        // ============================================================
+        // RENDER FUNCTIONS
+        // ============================================================
+        let currentCategory = 'all';
+
+        function renderArticles() {
+            const container = document.getElementById('articlesContainer');
+            if (!container) return;
+
+            let filteredArticles = articles;
+            if (currentCategory !== 'all') {
+                filteredArticles = articles.filter(a => a.category === currentCategory);
+            }
+
+            if (filteredArticles.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 60px;">
+                        <p style="font-size: 1.2rem; color: #666;">No articles found in <strong>${currentCategory}</strong>. Check back soon!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = '';
+            filteredArticles.forEach(article => {
+                const card = document.createElement('div');
+                card.className = 'blog-card';
+                card.innerHTML = `
+                    <div class="card-icon">${article.icon}</div>
+                    <div class="card-body">
+                        <span class="category-tag">${article.category}</span>
+                        <h3>${article.title}</h3>
+                        <div class="meta">${article.date} • ${article.readTime}</div>
+                        <p>${article.excerpt}</p>
+                        <button class="read-more-btn" data-id="${article.id}">Read more →</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            document.querySelectorAll('.read-more-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    showFullArticle(id);
+                });
+            });
+
+            // Update active category display
+            const display = document.getElementById('activeCategoryDisplay');
+            if (display) {
+                if (currentCategory === 'all') {
+                    display.innerHTML = 'Showing <strong>All Articles</strong>';
+                } else {
+                    display.innerHTML = `Showing <strong>${currentCategory}</strong> articles <button class="clear-filter-btn" id="clearFilter">Clear filter ×</button>`;
+                    const clearBtn = document.getElementById('clearFilter');
+                    if (clearBtn) {
+                        clearBtn.addEventListener('click', () => {
+                            currentCategory = 'all';
+                            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                            document.querySelector('.filter-btn[data-category="all"]').classList.add('active');
+                            renderArticles();
+                        });
+                    }
+                }
+            }
+        }
+
+        function showFullArticle(id) {
+            const article = articles.find(a => a.id === id);
+            if (!article) return;
+
+            document.getElementById('articlesSection').style.display = 'none';
+            document.getElementById('fullArticleView').style.display = 'block';
+
+            const contentDiv = document.getElementById('fullArticleContent');
+            contentDiv.innerHTML = `
+                <h1 style="color: #004d00;">${article.title}</h1>
+                <div class="full-article-meta">${article.date} • ${article.readTime} • ${article.category}</div>
+                <div class="full-article-content">${article.content}</div>
+            `;
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function backToList() {
+            document.getElementById('articlesSection').style.display = 'block';
+            document.getElementById('fullArticleView').style.display = 'none';
+            renderArticles();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ============================================================
+        // FILTER BUTTONS
+        // ============================================================
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentCategory = this.getAttribute('data-category');
+                renderArticles();
+                document.getElementById('articlesSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // ============================================================
+        // BACK BUTTON
+        // ============================================================
+        document.getElementById('backToList').addEventListener('click', backToList);
+
+        // ============================================================
+        // INITIALIZE
+        // ============================================================
+        renderArticles();
+    </script>
+
+</body>
+</html>

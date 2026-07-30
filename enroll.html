@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enroll | Africa Value Chain</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .enroll-box {
+            max-width: 550px;
+            margin: 40px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        .enroll-box h2 {
+            color: #004d00;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+        .enroll-box .sub {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+        }
+        .enroll-box .course-name {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #006400;
+            font-weight: 600;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #006400;
+        }
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        .btn-submit {
+            width: 100%;
+            background: #006400;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-submit:hover {
+            background: #004d00;
+            transform: translateY(-2px);
+        }
+        .btn-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #006400;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .info-box {
+            background: #e6f4e6;
+            padding: 12px 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+        .info-box strong {
+            color: #006400;
+        }
+
+        /* Status messages */
+        #formStatus {
+            display: none;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+        #formStatus.success {
+            display: block;
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        #formStatus.error {
+            display: block;
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        #formStatus.loading {
+            display: block;
+            background: #e2e3e5;
+            color: #383d41;
+            border: 1px solid #d6d8db;
+        }
+
+        .social-icon-footer {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            color: #aaa;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 700;
+        }
+        .social-icon-footer:hover {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            transform: translateY(-3px);
+        }
+        .social-icon-footer.linkedin:hover { background: #0077B5; }
+        .social-icon-footer.x:hover { background: #000000; }
+        .social-icon-footer.youtube:hover { background: #FF0000; }
+
+        @media (max-width: 768px) {
+            .enroll-box { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav>
+        <div class="nav-container container">
+            <div class="logo">
+                <img src="africa.png" alt="Africa Value Chain Logo" class="logo-nav">
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="insights.html">Insights</a></li>
+                <li><a href="elearning.html">E-Learning</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="mobile-menu" id="mobileMenu">☰</div>
+        </div>
+    </nav>
+
+    <!-- ===== ENROLLMENT FORM ===== -->
+    <section class="section" style="padding: 40px 0;">
+        <div class="container">
+            <div class="enroll-box">
+
+                <h2>📚 Enroll Now</h2>
+                <p class="sub"><strong>The River and Lake Principle</strong></p>
+                <p style="text-align:center; color:#666; margin-bottom:15px;">Managing Change Without Being Changed</p>
+
+                <div class="info-box">
+                    💡 Fill in your details below. We'll send you course access and payment instructions within 24 hours.
+                </div>
+
+                <form id="enrollForm">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="user_name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" id="user_email" placeholder="Enter your email address" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="user_phone" placeholder="e.g., 0712 345 678">
+                    </div>
+                    <div class="form-group">
+                        <label>Payment Method Preference</label>
+                        <select id="user_payment">
+                            <option value="">Select your preference...</option>
+                            <option value="M-Pesa">M-Pesa</option>
+                            <option value="Bank Transfer">Bank Transfer</option>
+                            <option value="PayPal">PayPal</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Any Questions or Special Requests?</label>
+                        <textarea id="user_message" placeholder="Let us know anything we should be aware of..."></textarea>
+                    </div>
+
+                    <div id="formStatus"></div>
+
+                    <button type="submit" class="btn-submit" id="submitBtn">Submit Enrollment Request →</button>
+                </form>
+
+                <a href="river-lake-course.html" class="back-link">← Back to Course</a>
+
+                <p style="text-align:center; color:#888; font-size:0.85rem; margin-top:15px;">
+                    🔒 Your information is secure. We'll never share your data.
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 50px;">
+                <div>
+                    <img src="africa.png" alt="Africa Value Chain" style="height:48px; margin-bottom:15px;">
+                    <p>Simplifying sustainability and supply chain excellence across Africa.</p>
+                </div>
+                <div>
+                    <h4 style="color:#90ee90; margin-bottom:18px;">Quick Links</h4>
+                    <ul style="list-style:none; padding:0; line-height:2.4;">
+                        <li><a href="index.html" style="color:#ddd; text-decoration:none;">Home</a></li>
+                        <li><a href="about.html" style="color:#ddd; text-decoration:none;">About</a></li>
+                        <li><a href="services.html" style="color:#ddd; text-decoration:none;">Services</a></li>
+                        <li><a href="insights.html" style="color:#ddd; text-decoration:none;">Insights</a></li>
+                        <li><a href="elearning.html" style="color:#ddd; text-decoration:none;">E-Learning</a></li>
+                        <li><a href="contact.html" style="color:#ddd; text-decoration:none;">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color:#90ee90; margin-bottom:18px;">Contact Us</h4>
+                    <p>📍 Mombasa, Kenya</p>
+                    <p><a href="mailto:africavaluechain@gmail.com" style="color:#ddd; text-decoration:none;">africavaluechain@gmail.com</a></p>
+                </div>
+                <div>
+                    <h4 style="color:#90ee90; margin-bottom:18px;">Connect With Us</h4>
+                    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                        <a href="https://www.linkedin.com/in/ninsiima-desire-895103161" target="_blank" rel="noopener noreferrer" class="social-icon-footer linkedin" title="LinkedIn">
+                            <span>in</span>
+                        </a>
+                        <a href="https://x.com/Africa_2026" target="_blank" rel="noopener noreferrer" class="social-icon-footer x" title="X">
+                            <span>𝕏</span>
+                        </a>
+                        <a href="https://youtube.com/@AfricaValueChain" target="_blank" rel="noopener noreferrer" class="social-icon-footer youtube" title="YouTube">
+                            <span>▶</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align:center; padding-top:20px; border-top:1px solid #1a5c1a; font-size:0.9rem;">
+                © 2026 Africa Value Chain. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== EMAILJS ===== -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+    </script>
+
+    <script>
+        // ============================================================
+        // MOBILE MENU
+        // ============================================================
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navLinks = document.getElementById('navLinks');
+        if (mobileMenu && navLinks) {
+            mobileMenu.addEventListener('click', () => navLinks.classList.toggle('active'));
+        }
+
+        // ============================================================
+        // EMAILJS CONFIGURATION (YOUR KEYS)
+        // ============================================================
+        const EMAILJS_PUBLIC_KEY = "zd1kAnV7OghQ6x0Bj";
+        const EMAILJS_SERVICE_ID = "service_m3fogmj";
+        const EMAILJS_TEMPLATE_ID = "template_bck4tdx";
+
+        // ============================================================
+        // INITIALIZE EMAILJS
+        // ============================================================
+        emailjs.init({
+            publicKey: EMAILJS_PUBLIC_KEY,
+        });
+        console.log("✅ EmailJS initialized successfully");
+
+        // ============================================================
+        // FORM SUBMISSION
+        // ============================================================
+        document.getElementById('enrollForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get elements
+            const submitBtn = document.getElementById('submitBtn');
+            const statusDiv = document.getElementById('formStatus');
+
+            // Get values
+            const name = document.getElementById('user_name').value.trim();
+            const email = document.getElementById('user_email').value.trim();
+            const phone = document.getElementById('user_phone').value.trim() || 'Not provided';
+            const payment = document.getElementById('user_payment').value || 'Not selected';
+            const message = document.getElementById('user_message').value.trim() || 'No additional notes';
+
+            // Validate
+            if (!name || !email) {
+                statusDiv.className = 'error';
+                statusDiv.textContent = '⚠️ Please fill in your name and email address.';
+                return;
+            }
+
+            // Show loading
+            statusDiv.className = 'loading';
+            statusDiv.textContent = '⏳ Submitting enrollment request...';
+            submitBtn.disabled = true;
+            submitBtn.textContent = '⏳ Submitting...';
+
+            // Prepare data for EmailJS
+            const templateParams = {
+                from_name: name,
+                from_email: email,
+                subject: 'New Enrollment Request: The River and Lake Principle',
+                message: 'New Enrollment Request\n\n' +
+                    'Course: The River and Lake Principle\n' +
+                    'Price: $197 USD\n\n' +
+                    'Student Details:\n' +
+                    'Name: ' + name + '\n' +
+                    'Email: ' + email + '\n' +
+                    'Phone: ' + phone + '\n' +
+                    'Payment Method: ' + payment + '\n\n' +
+                    'Additional Notes:\n' + message
+            };
+
+            // Send email
+            emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
+                .then(function(response) {
+                    statusDiv.className = 'success';
+                    statusDiv.textContent = '✅ Enrollment request sent successfully! We\'ll contact you within 24 hours with course access and payment instructions.';
+
+                    submitBtn.textContent = '✅ Sent!';
+                    submitBtn.style.background = '#28a745';
+
+                    document.getElementById('enrollForm').reset();
+
+                    setTimeout(function() {
+                        submitBtn.textContent = 'Submit Enrollment Request →';
+                        submitBtn.style.background = '#006400';
+                        submitBtn.disabled = false;
+                    }, 6000);
+
+                    console.log('✅ Enrollment email sent:', response);
+                })
+                .catch(function(error) {
+                    statusDiv.className = 'error';
+                    statusDiv.textContent = '❌ Failed to submit. Please email us directly at africavaluechain@gmail.com';
+
+                    submitBtn.textContent = '❌ Failed';
+                    submitBtn.style.background = '#dc3545';
+                    submitBtn.disabled = false;
+
+                    console.error('❌ EmailJS Error:', error);
+
+                    setTimeout(function() {
+                        submitBtn.textContent = 'Submit Enrollment Request →';
+                        submitBtn.style.background = '#006400';
+                    }, 5000);
+                });
+        });
+    </script>
+
+</body>
+</html>

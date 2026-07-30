@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The River and Lake Principle | Africa Value Chain</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ===== COURSE PAGE STYLES ===== */
+        .course-hero {
+            background: linear-gradient(135deg, #0A3D3B, #006400, #00a86b);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .course-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        .course-hero .subtitle {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        .course-hero .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 24px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+        .course-section {
+            padding: 60px 0;
+        }
+        .course-section:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        .course-section h2 {
+            font-size: 2rem;
+            color: #006400;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .course-section h3 {
+            color: #006400;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .module-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-left: 4px solid #006400;
+            transition: transform 0.3s ease;
+        }
+        .module-card:hover {
+            transform: translateY(-5px);
+        }
+        .module-card .module-number {
+            display: inline-block;
+            background: #e6f4e6;
+            color: #006400;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .module-card h4 {
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        .module-card .time {
+            color: #666;
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+        .module-card ul {
+            padding-left: 18px;
+            margin: 10px 0;
+        }
+        .module-card ul li {
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+        }
+        .benefit-box {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        .benefit-box .icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        .benefit-box h4 {
+            color: #006400;
+            margin-bottom: 10px;
+        }
+        .testimonial-box {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-left: 4px solid #00a86b;
+            margin-bottom: 20px;
+        }
+        .testimonial-box .quote {
+            font-size: 1.05rem;
+            font-style: italic;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        .testimonial-box .author {
+            font-weight: 600;
+            color: #006400;
+        }
+        .pricing-box {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .pricing-box .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #006400;
+            margin: 20px 0;
+        }
+        .pricing-box .price span {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #666;
+        }
+        .pricing-box ul {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+            margin: 20px 0;
+        }
+        .pricing-box ul li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .pricing-box ul li:last-child {
+            border-bottom: none;
+        }
+        .pricing-box ul li::before {
+            content: "✅ ";
+        }
+        .btn-primary {
+            display: inline-block;
+            background: #006400;
+            color: white;
+            padding: 16px 50px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover {
+            background: #008000;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 100, 0, 0.3);
+        }
+        .btn-outline {
+            display: inline-block;
+            background: transparent;
+            color: #006400;
+            padding: 14px 40px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            border: 2px solid #006400;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .btn-outline:hover {
+            background: #006400;
+            color: white;
+        }
+        .faq-item {
+            background: white;
+            border-radius: 12px;
+            padding: 20px 25px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+            margin-bottom: 15px;
+        }
+        .faq-item h4 {
+            color: #006400;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+        .faq-item p {
+            color: #555;
+            line-height: 1.7;
+        }
+        .guarantee-box {
+            background: #e6f4e6;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            border: 2px dashed #006400;
+        }
+        .guarantee-box .icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        /* ===== SOCIAL ICONS (consistent with other pages) ===== */
+        .social-icon-footer {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            color: #aaa;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 700;
+        }
+        .social-icon-footer:hover {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            transform: translateY(-3px);
+        }
+        .social-icon-footer.linkedin:hover { background: #0077B5; }
+        .social-icon-footer.x:hover { background: #000000; }
+        .social-icon-footer.youtube:hover { background: #FF0000; }
+
+        @media (max-width: 768px) {
+            .course-hero h1 { font-size: 2.2rem; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .course-hero .subtitle { font-size: 1.1rem; }
+            .pricing-box { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav>
+        <div class="nav-container container">
+            <div class="logo">
+                <img src="africa.png" alt="Africa Value Chain Logo" class="logo-nav">
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="insights.html">Insights</a></li>
+                <li><a href="elearning.html">E-Learning</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="mobile-menu" id="mobileMenu">☰</div>
+        </div>
+    </nav>
+
+    <!-- ===== COURSE HERO ===== -->
+    <section class="course-hero">
+        <div class="container">
+            <div class="badge">🔥 New Course</div>
+            <h1>The River and Lake Principle</h1>
+            <p class="subtitle">Managing Change Without Being Changed</p>
+            <p style="max-width: 600px; margin: 0 auto 30px; opacity: 0.9;">
+                You came to change the organization. But somehow... it changed you.
+                <br>Learn why this happens—and how to stop it.
+            </p>
+            <a href="enroll.html" class="btn-primary">Enroll Now →</a>
+        </div>
+    </section>
+
+    <!-- ===== THE PROBLEM ===== -->
+    <section class="course-section">
+        <div class="container">
+            <h2>The Problem Nobody Talks About</h2>
+            <div style="max-width: 800px; margin: 0 auto; text-align: center; font-size: 1.1rem; line-height: 1.8;">
+                <p>You've been hired to drive change. Transform the culture. Modernize the systems. Shake things up.</p>
+                <p>You've got the mandate. The budget. The board's backing.</p>
+                <p style="font-weight: 600; color: #006400; font-size: 1.2rem; margin-top: 20px;">
+                    But something happens along the way.
+                </p>
+                <p>You start thinking like them. Speaking like them. Making the same excuses you once mocked.</p>
+                <p style="font-weight: 700; color: #b45309; font-size: 1.2rem;">
+                    You came to change the organization. But somehow... it changed you.
+                </p>
+                <p style="margin-top: 20px; font-style: italic;">
+                    There's a reason for this. A pattern. A principle. A law of change that nobody warned you about.
+                </p>
+                <p style="font-weight: 700; color: #006400; font-size: 1.3rem; margin-top: 20px;">
+                    The question is: what kind of Change are you becoming?
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== COURSE MODULES ===== -->
+    <section class="course-section" style="background-color:#f8f9fa;">
+        <div class="container">
+            <h2>What This Course Covers</h2>
+            <div class="grid-2">
+
+                <!-- Module 1 -->
+                <div class="module-card">
+                    <span class="module-number">Module 1</span>
+                    <h4>The Geography of Change</h4>
+                    <ul>
+                        <li>Why East Africa's water systems hold the key to organizational dynamics</li>
+                        <li>What happens when a river flows into a lake—and what this means for your career</li>
+                        <li>The hidden pattern that explains why change agents so often fail</li>
+                        <li>How to recognize the warning signs before it's too late</li>
+                    </ul>
+                    <div class="time">⏱ 60-90 min</div>
+                </div>
+
+                <!-- Module 2 -->
+                <div class="module-card">
+                    <span class="module-number">Module 2</span>
+                    <h4>Classical Change Management Models</h4>
+                    <ul>
+                        <li>Kurt Lewin's 3-Step Model—and why it's no longer enough</li>
+                        <li>John Kotter's 8-Step Process—and when it works best</li>
+                        <li>The ADKAR Model for individual change—and its limitations</li>
+                    </ul>
+                    <div class="time">⏱ 60-90 min</div>
+                </div>
+
+                <!-- Module 3 -->
+                <div class="module-card">
+                    <span class="module-number">Module 3</span>
+                    <h4>Modern Change Models for Today's Reality</h4>
+                    <ul>
+                        <li>The Agile Change Model for continuous, iterative transformation</li>
+                        <li>The Human-Centric Model that places people at the heart of change</li>
+                        <li>The Dual Operating System Model for large enterprises</li>
+                        <li>The Change-Agile Organization Model that builds lasting capability</li>
+                    </ul>
+                    <div class="time">⏱ 60-90 min</div>
+                </div>
+
+                <!-- Module 4 -->
+                <div class="module-card">
+                    <span class="module-number">Module 4</span>
+                    <h4>Six Strategies to Avoid Being Absorbed</h4>
+                    <ul>
+                        <li>Why staying too long in any system is dangerous</li>
+                        <li>How to create your own current—don't just fight the system</li>
+                        <li>The power of alliances with other change agents</li>
+                        <li>How to make change self-sustaining without you</li>
+                    </ul>
+                    <div class="time">⏱ 60-90 min</div>
+                </div>
+
+                <!-- Module 5 -->
+                <div class="module-card">
+                    <span class="module-number">Module 5</span>
+                    <h4>African Applications</h4>
+                    <ul>
+                        <li>The EAC integration context and what it means for leaders</li>
+                        <li>The Protocol Trap—and how to escape it</li>
+                        <li>The Network Challenge—and how to navigate it</li>
+                        <li>The Culture Clash—and how to bridge it</li>
+                    </ul>
+                    <div class="time">⏱ 60-90 min</div>
+                </div>
+
+                <!-- Module 6 -->
+                <div class="module-card">
+                    <span class="module-number">Module 6</span>
+                    <h4>Personal Action Planning</h4>
+                    <ul>
+                        <li>How to assess your current level of absorption</li>
+                        <li>How to develop a personal change strategy</li>
+                        <li>How to build an accountability system</li>
+                        <li>How to create a 30-day commitment that sticks</li>
+                    </ul>
+                    <div class="time">⏱ 60-90 min</div>
+                </div>
+
+            </div>
+            <p style="text-align: center; margin-top: 30px; color: #666;">
+                <strong>Total course time:</strong> Approximately 6-8 hours &bull; Self-paced &bull; Lifetime access
+            </p>
+        </div>
+    </section>
+
+    <!-- ===== WHAT YOU'LL LEARN ===== -->
+    <section class="course-section">
+        <div class="container">
+            <h2>What You'll Learn</h2>
+            <div class="grid-3">
+                <div class="benefit-box">
+                    <div class="icon">🛠️</div>
+                    <h4>Practical Tools</h4>
+                    <ul style="text-align: left; padding-left: 20px;">
+                        <li>Self-Assessment Checklist</li>
+                        <li>The Six Strategies Card</li>
+                        <li>Personal Action Plan Template</li>
+                    </ul>
+                </div>
+                <div class="benefit-box">
+                    <div class="icon">📊</div>
+                    <h4>Real-World Frameworks</h4>
+                    <ul style="text-align: left; padding-left: 20px;">
+                        <li>Agile Change Model</li>
+                        <li>Human-Centric Model</li>
+                        <li>Dual Operating System Model</li>
+                        <li>Change-Agile Organization Model</li>
+                    </ul>
+                </div>
+                <div class="benefit-box">
+                    <div class="icon">🤝</div>
+                    <h4>Implementation Support</h4>
+                    <ul style="text-align: left; padding-left: 20px;">
+                        <li>Peer connection network</li>
+                        <li>Accountability partnerships</li>
+                        <li>Ongoing guidance</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="course-section" style="background-color:#f8f9fa;">
+        <div class="container">
+            <h2>What Past Participants Say</h2>
+            <div class="grid-2">
+                <div class="testimonial-box">
+                    <p class="quote">"I came to change the ministry. But after two years, I realized the ministry had changed me. This course gave me tools to stay fresh while still making progress."</p>
+                    <p class="author">— Senior Manager, Government Sector</p>
+                </div>
+                <div class="testimonial-box">
+                    <p class="quote">"The principles I learned here are the most practical change management frameworks I've ever encountered. They're not just theory—they're rooted in real-world experience."</p>
+                    <p class="author">— Change Management Consultant</p>
+                </div>
+                <div class="testimonial-box" style="grid-column: 1 / -1; max-width: 700px; margin: 0 auto;">
+                    <p class="quote">"I used to feel like I was hitting my head against the wall. Now I understand the system better. I've stopped fighting and started contributing. The results are finally coming."</p>
+                    <p class="author">— Organizational Development Professional</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== WHO SHOULD ENROLL ===== -->
+    <section class="course-section">
+        <div class="container">
+            <h2>Who Should Enroll</h2>
+            <div style="max-width: 700px; margin: 0 auto;">
+                <ul style="font-size: 1.05rem; line-height: 2.2; list-style: none; padding: 0;">
+                    <li>✅ Senior Managers and Executives leading organizational transformation</li>
+                    <li>✅ Change Management Practitioners who feel the system pushing back</li>
+                    <li>✅ Organizational Development Professionals who need new tools</li>
+                    <li>✅ Government Officials and Policy Makers navigating institutional reform</li>
+                    <li>✅ Consultants and Advisors who work with large clients</li>
+                    <li>✅ Project Managers implementing major change initiatives</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRICING & ENROLL ===== -->
+    <section class="course-section" style="background-color:#f8f9fa;" id="enroll">
+        <div class="container">
+            <h2>Course Format & Investment</h2>
+            <div style="max-width: 700px; margin: 0 auto; text-align: center;">
+                <p style="font-size: 1.1rem; margin-bottom: 30px;">
+                    <strong>Self-Paced Online Course</strong><br>
+                    Learn at your own pace. On your own schedule. From anywhere in the world.
+                </p>
+            </div>
+
+            <div class="grid-2" style="align-items: start;">
+                <!-- What's Included -->
+                <div class="pricing-box" style="max-width: 100%;">
+                    <h3 style="color: #006400;">What's Included</h3>
+                    <ul>
+                        <li>6 comprehensive modules</li>
+                        <li>Downloadable workbooks and strategy cards</li>
+                        <li>Self-assessment tools</li>
+                        <li>Personal action plan template</li>
+                        <li>Certificate of completion</li>
+                        <li>Lifetime access to course materials</li>
+                    </ul>
+                </div>
+
+                <!-- Pricing -->
+                <div class="pricing-box" style="max-width: 100%;">
+                    <h3 style="color: #006400;">Your Investment</h3>
+                    <div class="Course Fee">$150 per participant <span>USD</span></div>
+                    <ul>
+                        <li>Digital training manual</li>
+                        <li>Professional implementation support network</li>
+                        <li>Bonus case studies and examples</li>
+                        <li>Live Q&A session recordings</li>
+                    </ul>
+                    <a href="enroll.html" class="btn-primary" style="width: 100%; text-align: center; padding: 16px;">Enroll Now →</a>
+                    <p style="font-size: 0.85rem; color: #666; margin-top: 10px;">Secure checkout • Instant access</p>
+                </div>
+            </div>
+
+            <!-- Guarantee -->
+            <div style="max-width: 600px; margin: 40px auto 0;">
+                <div class="guarantee-box">
+                    <div class="icon">🛡️</div>
+                    <h3 style="color: #006400; margin-bottom: 10px;">Money-Back Guarantee</h3>
+                    <p>If you don't find this course valuable within 30 days, we'll refund your full fee—<strong>no questions asked</strong>.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="course-section">
+        <div class="container">
+            <h2>Frequently Asked Questions</h2>
+            <div style="max-width: 800px; margin: 0 auto;">
+
+                <div class="faq-item">
+                    <h4>What makes this course different from other change management programs?</h4>
+                    <p>Most courses teach you models and frameworks. This course goes deeper. It reveals the hidden dynamics that operate in every system—the forces that absorb change agents and neutralize their efforts. You'll learn not just what to do, but why things play out the way they do.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>How long do I have access to the course?</h4>
+                    <p>Lifetime access. You can revisit the materials anytime.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Can I take this course at my own pace?</h4>
+                    <p>Absolutely. The course is designed to be flexible. Complete it over a weekend, a week, or a month—whatever works for you.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>What is professional implementation support?</h4>
+                    <p>After completing the course, you'll have access to a network of peers who are also applying these principles. You can share challenges, exchange strategies, and support each other through implementation. This is a community of practice where professionals help each other succeed.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Is this course only for East African participants?</h4>
+                    <p>No. While the course draws inspiration from East African geography and includes regional applications, the principles are universal. They apply to organizations anywhere in the world.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>What's included in the fee?</h4>
+                    <p>Digital training manual, strategy cards, self-assessment tools, personal action plan template, certificate of completion, and professional implementation support network access.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Can I get a certificate?</h4>
+                    <p>Yes. Upon completion of all modules, you'll receive a certificate of completion.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Can I bring my team?</h4>
+                    <p>Yes. Group discounts are available for 3 or more participants from the same organization. Contact us for details.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FINAL CTA ===== -->
+    <section class="course-section" style="background: linear-gradient(135deg, #006400, #00a86b); color: white; text-align: center; padding: 80px 0;">
+        <div class="container">
+            <p style="font-size: 1.3rem; font-style: italic; max-width: 700px; margin: 0 auto 30px; opacity: 0.95;">
+                "There is a law of change that operates in every organization. Once you understand it, you can never unsee it."
+            </p>
+            <h2 style="color: white; font-size: 2.5rem; margin-bottom: 20px;">Ready to Master Change?</h2>
+            <a href="enroll.html" class="btn-primary" style="background: white; color: #006400; font-size: 1.2rem; padding: 18px 60px;">
+                Enroll Now →
+            </a>
+            <p style="margin-top: 20px; opacity: 0.8;">$150 USD • Lifetime Access • 30-Day Guarantee</p>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 50px;">
+                <div>
+                    <img src="africa.png" alt="Africa Value Chain" style="height: 48px; width: auto; margin-bottom: 15px;">
+                    <p>Simplifying sustainability and supply chain excellence across Africa.</p>
+                </div>
+                <div>
+                    <h4 style="color: #90ee90; margin-bottom: 18px;">Quick Links</h4>
+                    <ul style="list-style: none; padding: 0; line-height: 2.4;">
+                        <li><a href="index.html" style="color:#ddd; text-decoration:none;">Home</a></li>
+                        <li><a href="about.html" style="color:#ddd; text-decoration:none;">About</a></li>
+                        <li><a href="services.html" style="color:#ddd; text-decoration:none;">Services</a></li>
+                        <li><a href="insights.html" style="color:#ddd; text-decoration:none;">Insights</a></li>
+                        <li><a href="elearning.html" style="color:#ddd; text-decoration:none;">E-Learning</a></li>
+                        <li><a href="contact.html" style="color:#ddd; text-decoration:none;">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: #90ee90; margin-bottom: 18px;">Contact Us</h4>
+                    <p>📍 Mombasa, Kenya</p>
+                    <p><a href="mailto:africavaluechain@gmail.com" style="color:#ddd; text-decoration:none;">africavaluechain@gmail.com</a></p>
+                </div>
+                <div>
+                    <h4 style="color: #90ee90; margin-bottom: 18px;">Connect With Us</h4>
+                    <div style="display: flex; gap: 12px; font-size: 1.2rem; flex-wrap: wrap;">
+                        <a href="https://www.linkedin.com/in/ninsiima-desire-895103161" target="_blank" rel="noopener noreferrer" class="social-icon-footer linkedin" title="LinkedIn">
+                            <span>in</span>
+                        </a>
+                        <a href="https://x.com/Africa_2026" target="_blank" rel="noopener noreferrer" class="social-icon-footer x" title="X">
+                            <span>𝕏</span>
+                        </a>
+                        <a href="https://youtube.com/@AfricaValueChain" target="_blank" rel="noopener noreferrer" class="social-icon-footer youtube" title="YouTube">
+                            <span>▶</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align:center; padding-top:25px; border-top:1px solid #1a5c1a; font-size:0.9rem;">
+                © 2026 Africa Value Chain. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navLinks = document.getElementById('navLinks');
+        if (mobileMenu && navLinks) {
+            mobileMenu.addEventListener('click', () => navLinks.classList.toggle('active'));
+        }
+
+        // Smooth FAQ toggle
+        document.querySelectorAll('.faq-item h4').forEach(question => {
+            question.addEventListener('click', function() {
+                const answer = this.nextElementSibling;
+                if (answer.style.display === 'block') {
+                    answer.style.display = 'none';
+                } else {
+                    answer.style.display = 'block';
+                }
+            });
+        });
+
+        // Auto-open first FAQ answer
+        document.querySelectorAll('.faq-item p')[0].style.display = 'block';
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Africa Value Chain</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ===== SOCIAL ICONS ===== */
+        .social-icon-footer {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            color: #aaa;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 700;
+        }
+        .social-icon-footer:hover {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            transform: translateY(-3px);
+        }
+        .social-icon-footer.linkedin:hover { background: #0077B5; }
+        .social-icon-footer.x:hover { background: #000000; }
+        .social-icon-footer.youtube:hover { background: #FF0000; }
+
+        /* ===== CONTACT GRID ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 5px; }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #006400;
+        }
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        .contact-info-box {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+        .contact-info-box p { margin-bottom: 12px; font-size: 1.05rem; }
+        .contact-info-box a { color: #006400; text-decoration: none; }
+        .contact-info-box a:hover { text-decoration: underline; }
+
+        /* ===== STATUS MESSAGES ===== */
+        #formStatus {
+            display: none;
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+        #formStatus.success {
+            display: block;
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        #formStatus.error {
+            display: block;
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        #formStatus.loading {
+            display: block;
+            background: #e2e3e5;
+            color: #383d41;
+            border: 1px solid #d6d8db;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: #006400;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-submit:hover {
+            background: #004d00;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 100, 0, 0.2);
+        }
+        .btn-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .contact-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav>
+        <div class="nav-container container">
+            <div class="logo">
+                <img src="africa.png" alt="Africa Value Chain Logo" class="logo-nav">
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="insights.html">Insights</a></li>
+                <li><a href="elearning.html">E-Learning</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+            <div class="mobile-menu" id="mobileMenu">☰</div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" style="height:50vh; background: linear-gradient(135deg, #006400, #00a86b); display: flex; align-items: center; justify-content: center; text-align: center;">
+        <div class="container">
+            <h1 style="font-size: 3rem; margin-bottom: 15px;">Get in Touch</h1>
+            <p style="font-size:1.3rem; max-width:650px; margin:0 auto;">Have questions? We'd love to hear from you.</p>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section class="section">
+        <div class="container">
+            <div class="contact-grid">
+
+                <!-- ===== LEFT: CONTACT FORM ===== -->
+                <div>
+                    <h3 style="color:#006400; margin-bottom:20px;">Send a Message</h3>
+
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="user_name">Full Name *</label>
+                            <input type="text" id="user_name" placeholder="Your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="user_email">Email Address *</label>
+                            <input type="email" id="user_email" placeholder="Your email address" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="user_subject">Subject</label>
+                            <input type="text" id="user_subject" placeholder="Subject of your message">
+                        </div>
+                        <div class="form-group">
+                            <label for="user_message">Message *</label>
+                            <textarea id="user_message" placeholder="How can we help you?" required></textarea>
+                        </div>
+
+                        <div id="formStatus"></div>
+
+                        <button type="submit" class="btn-submit" id="submitBtn">
+                            Send Message →
+                        </button>
+                    </form>
+                </div>
+
+                <!-- ===== RIGHT: CONTACT INFO + SOCIAL ===== -->
+                <div>
+                    <h3 style="color:#006400; margin-bottom:20px;">Connect With Us</h3>
+
+                    <div class="contact-info-box">
+                        <p>📍 <strong>Mombasa, Kenya</strong></p>
+                        <p>📧 <a href="mailto:africavaluechain@gmail.com">africavaluechain@gmail.com</a></p>
+                    </div>
+
+                    <h4 style="margin-bottom:15px;">Follow Us</h4>
+                    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                        <a href="https://www.linkedin.com/in/ninsiima-desire-895103161" target="_blank" rel="noopener noreferrer" class="social-icon-footer linkedin" title="LinkedIn">
+                            <span>in</span>
+                        </a>
+                        <a href="https://x.com/Africa_2026" target="_blank" rel="noopener noreferrer" class="social-icon-footer x" title="X">
+                            <span>𝕏</span>
+                        </a>
+                        <a href="https://youtube.com/@AfricaValueChain" target="_blank" rel="noopener noreferrer" class="social-icon-footer youtube" title="YouTube">
+                            <span>▶</span>
+                        </a>
+                    </div>
+                    <p style="margin-top:15px; color:#888; font-size:0.95rem;">
+                        Subscribe for practical supply chain insights.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 50px;">
+                <!-- Brand -->
+                <div>
+                    <img src="africa.png" alt="Africa Value Chain" style="height:48px; margin-bottom:15px;">
+                    <p>Simplifying sustainability and supply chain excellence across Africa.</p>
+                </div>
+                <!-- Quick Links -->
+                <div>
+                    <h4 style="color:#90ee90; margin-bottom:18px;">Quick Links</h4>
+                    <ul style="list-style:none; padding:0; line-height:2.4;">
+                        <li><a href="index.html" style="color:#ddd; text-decoration:none;">Home</a></li>
+                        <li><a href="about.html" style="color:#ddd; text-decoration:none;">About</a></li>
+                        <li><a href="services.html" style="color:#ddd; text-decoration:none;">Services</a></li>
+                        <li><a href="insights.html" style="color:#ddd; text-decoration:none;">Insights</a></li>
+                        <li><a href="elearning.html" style="color:#ddd; text-decoration:none;">E-Learning</a></li>
+                        <li><a href="contact.html" style="color:#ddd; text-decoration:none;">Contact</a></li>
+                    </ul>
+                </div>
+                <!-- Contact -->
+                <div>
+                    <h4 style="color:#90ee90; margin-bottom:18px;">Contact Us</h4>
+                    <p>📍 Mombasa, Kenya</p>
+                    <p><a href="mailto:africavaluechain@gmail.com" style="color:#ddd; text-decoration:none;">africavaluechain@gmail.com</a></p>
+                </div>
+                <!-- Social -->
+                <div>
+                    <h4 style="color:#90ee90; margin-bottom:18px;">Connect With Us</h4>
+                    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                        <a href="https://www.linkedin.com/in/ninsiima-desire-895103161" target="_blank" rel="noopener noreferrer" class="social-icon-footer linkedin" title="LinkedIn">
+                            <span>in</span>
+                        </a>
+                        <a href="https://x.com/Africa_2026" target="_blank" rel="noopener noreferrer" class="social-icon-footer x" title="X">
+                            <span>𝕏</span>
+                        </a>
+                        <a href="https://youtube.com/@AfricaValueChain" target="_blank" rel="noopener noreferrer" class="social-icon-footer youtube" title="YouTube">
+                            <span>▶</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align:center; padding-top:20px; border-top:1px solid #1a5c1a; font-size:0.9rem;">
+                © 2026 Africa Value Chain. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== EMAILJS ===== -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+    </script>
+
+    <script>
+        // ============================================================
+        // MOBILE MENU
+        // ============================================================
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navLinks = document.getElementById('navLinks');
+        if (mobileMenu && navLinks) {
+            mobileMenu.addEventListener('click', () => navLinks.classList.toggle('active'));
+        }
+
+        // ============================================================
+        // EMAILJS CONFIGURATION (YOUR KEYS)
+        // ============================================================
+        const EMAILJS_PUBLIC_KEY = "zd1kAnV7OghQ6x0Bj";
+        const EMAILJS_SERVICE_ID = "service_m3fogmj";
+        const EMAILJS_TEMPLATE_ID = "template_bck4tdx";
+
+        // ============================================================
+        // INITIALIZE EMAILJS
+        // ============================================================
+        emailjs.init({
+            publicKey: EMAILJS_PUBLIC_KEY,
+        });
+        console.log("✅ EmailJS initialized successfully");
+
+        // ============================================================
+        // FORM SUBMISSION
+        // ============================================================
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get elements
+            const submitBtn = document.getElementById('submitBtn');
+            const statusDiv = document.getElementById('formStatus');
+
+            // Get values
+            const name = document.getElementById('user_name').value.trim();
+            const email = document.getElementById('user_email').value.trim();
+            const subject = document.getElementById('user_subject').value.trim() || 'Contact Form Submission';
+            const message = document.getElementById('user_message').value.trim();
+
+            // Validate
+            if (!name || !email || !message) {
+                statusDiv.className = 'error';
+                statusDiv.textContent = '⚠️ Please fill in all required fields.';
+                return;
+            }
+
+            // Show loading
+            statusDiv.className = 'loading';
+            statusDiv.textContent = '⏳ Sending message...';
+            submitBtn.disabled = true;
+            submitBtn.textContent = '⏳ Sending...';
+
+            // Prepare data
+            const templateParams = {
+                from_name: name,
+                from_email: email,
+                subject: subject,
+                message: message
+            };
+
+            // Send email
+            emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
+                .then(function(response) {
+                    statusDiv.className = 'success';
+                    statusDiv.textContent = '✅ Message sent successfully! We\'ll get back to you within 24 hours.';
+
+                    submitBtn.textContent = '✅ Sent!';
+                    submitBtn.style.background = '#28a745';
+
+                    document.getElementById('contactForm').reset();
+
+                    setTimeout(function() {
+                        submitBtn.textContent = 'Send Message →';
+                        submitBtn.style.background = '#006400';
+                        submitBtn.disabled = false;
+                    }, 5000);
+
+                    console.log('✅ Email sent successfully:', response);
+                })
+                .catch(function(error) {
+                    statusDiv.className = 'error';
+                    statusDiv.textContent = '❌ Failed to send. Please email us directly at africavaluechain@gmail.com';
+
+                    submitBtn.textContent = '❌ Failed';
+                    submitBtn.style.background = '#dc3545';
+                    submitBtn.disabled = false;
+
+                    console.error('❌ EmailJS Error:', error);
+
+                    setTimeout(function() {
+                        submitBtn.textContent = 'Send Message →';
+                        submitBtn.style.background = '#006400';
+                    }, 5000);
+                });
+        });
+    </script>
+
+</body>
+</html>

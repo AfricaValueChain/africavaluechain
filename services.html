@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | Africa Value Chain</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .service-card {
+            background: white;
+            border-radius: 12px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+            border: 1px solid #e8ecf1;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 100, 0, 0.1);
+            border-color: #006400;
+        }
+        .service-card .icon { font-size: 3rem; margin-bottom: 15px; }
+        .service-card h3 { color: #004d00; margin-bottom: 10px; }
+        .service-card p { color: #555; line-height: 1.7; }
+        .service-card ul { text-align: left; padding-left: 20px; line-height: 2.2; color: #444; }
+        .service-card ul li::marker { color: #006400; }
+
+        .social-icon-footer {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            color: #aaa;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 700;
+        }
+        .social-icon-footer:hover {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            transform: translateY(-3px);
+        }
+        .social-icon-footer.linkedin:hover { background: #0077B5; }
+        .social-icon-footer.x:hover { background: #000000; }
+        .social-icon-footer.youtube:hover { background: #FF0000; }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .services-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav>
+        <div class="nav-container container">
+            <div class="logo">
+                <img src="africa.png" alt="Africa Value Chain Logo" class="logo-nav">
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html" class="active">Services</a></li>
+                <li><a href="insights.html">Insights</a></li>
+                <li><a href="elearning.html">E-Learning</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="mobile-menu" id="mobileMenu">☰</div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" style="height:55vh; background: linear-gradient(135deg, #006400, #00a86b); display: flex; align-items: center; justify-content: center; text-align: center;">
+        <div class="container">
+            <h1 style="font-size: 3rem; margin-bottom: 15px;">Our Services</h1>
+            <p style="font-size:1.4rem; max-width:700px; margin:0 auto;">Practical solutions for African supply chain excellence</p>
+        </div>
+    </section>
+
+    <!-- ===== SERVICES GRID ===== -->
+    <section class="section">
+        <div class="container">
+            <div class="services-grid">
+
+                <!-- Service 1 -->
+                <div class="service-card">
+                    <div class="icon">📊</div>
+                    <h3>Carbon Accounting &amp; Reporting</h3>
+                    <p>Master corporate carbon accounting with practical African examples and GHG Protocol frameworks.</p>
+                    <ul>
+                        <li>Scope 1, 2 &amp; 3 emissions</li>
+                        <li>GHG Protocol Corporate Standard</li>
+                        <li>Reporting &amp; verification</li>
+                    </ul>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <div class="icon">🔗</div>
+                    <h3>Sustainable Supply Chain Consulting</h3>
+                    <p>Build resilient supply chains with focus on inventory management, risk reduction, and sustainability.</p>
+                    <ul>
+                        <li>Inventory &amp; logistics optimization</li>
+                        <li>Root cause analysis</li>
+                        <li>Supplier sustainability</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <div class="icon">📋</div>
+                    <h3>ESG &amp; Regulatory Compliance</h3>
+                    <p>Understand ESG frameworks and implement them effectively in the African context.</p>
+                    <ul>
+                        <li>ESG principles and metrics</li>
+                        <li>Regulatory requirements</li>
+                        <li>Practical implementation</li>
+                    </ul>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card">
+                    <div class="icon">🛡️</div>
+                    <h3>Risk Management &amp; Root Cause Analysis</h3>
+                    <p>Identify and mitigate supply chain risks with practical, proven methodologies.</p>
+                    <ul>
+                        <li>Risk assessment frameworks</li>
+                        <li>Root cause analysis tools</li>
+                        <li>Business continuity planning</li>
+                    </ul>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card">
+                    <div class="icon">📚</div>
+                    <h3>Training &amp; Capacity Building</h3>
+                    <p>Tailored E-Learning and in-person programs designed for organizations across Africa.</p>
+                    <ul>
+                        <li>Customized training programs</li>
+                        <li>E-Learning modules</li>
+                        <li>Implementation support</li>
+                    </ul>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card">
+                    <div class="icon">📈</div>
+                    <h3>Data Analysis &amp; Insights</h3>
+                    <p>Turn your supply chain data into actionable insights for better decision-making.</p>
+                    <ul>
+                        <li>Data collection &amp; analysis</li>
+                        <li>Dashboard development</li>
+                        <li>Performance metrics</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="section" style="background-color: #006400; color: white; text-align: center;">
+        <div class="container">
+            <h2 style="color: white;">Ready to Transform Your Supply Chain?</h2>
+            <p style="font-size: 1.2rem; max-width: 650px; margin: 20px auto;">Let's work together to build a resilient, sustainable supply chain for your organization.</p>
+            <a href="contact.html" class="btn-white">Get In Touch</a>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 50px;">
+                <div>
+                    <img src="africa.png" alt="Africa Value Chain" style="height:48px; margin-bottom:15px;">
+                    <p>Simplifying sustainability and supply chain excellence across Africa.</p>
+                </div>
+                <div>
+                    <h4 style="color:#90ee90; margin-bottom:18px;">Quick Links</h4>
+                    <ul style="list-style:none; padding:0; line-height:2.4;">
+                        <li><a href="index.html" style="color:#ddd; text-decoration:none;">Home</a></li>
+                        <li><a href="about.html" style="color:#ddd; text-decoration:none;">About</a></li>
+                        <li><a href="services.html" style="color:#ddd; text-decoration:none;">Services</a></li>
+                        <li><a href="insights.html" style="color:#ddd; text-decoration:none;">Insights</a></li>
+                        <li><a href="elearning.html" style="color:#ddd; text-decoration:none;">E-Learning</a></li>
+                        <li><a href="contact.html" style="color:#ddd; text-decoration:none;">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color:#90ee90; margin-bottom:18px;">Contact Us</h4>
+                    <p>📍 Mombasa, Kenya</p>
+                    <p><a href="mailto:africavaluechain@gmail.com" style="color:#ddd; text-decoration:none;">africavaluechain@gmail.com</a></p>
+                </div>
+                <div>
+                    <h4 style="color:#90ee90; margin-bottom:18px;">Connect With Us</h4>
+                    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                        <a href="https://www.linkedin.com/in/ninsiima-desire-895103161" target="_blank" class="social-icon-footer linkedin"><span>in</span></a>
+                        <a href="https://x.com/Africa_2026" target="_blank" class="social-icon-footer x"><span>𝕏</span></a>
+                        <a href="https://youtube.com/@AfricaValueChain" target="_blank" class="social-icon-footer youtube"><span>▶</span></a>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align:center; padding-top:20px; border-top:1px solid #1a5c1a; font-size:0.9rem;">
+                © 2026 Africa Value Chain. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navLinks = document.getElementById('navLinks');
+        if (mobileMenu && navLinks) {
+            mobileMenu.addEventListener('click', () => navLinks.classList.toggle('active'));
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Content | Africa Value Chain</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .content-hero {
+            background: linear-gradient(135deg, #0A3D3B, #006400);
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+        }
+        .content-hero h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        .content-hero p { opacity: 0.9; font-size: 1.1rem; }
+        .content-hero .logout-btn {
+            display: inline-block; margin-top: 15px;
+            background: rgba(255,255,255,0.2); color: white;
+            padding: 8px 24px; border-radius: 30px;
+            text-decoration: none; font-size: 0.9rem;
+        }
+        .content-hero .logout-btn:hover { background: rgba(255,255,255,0.3); }
+
+        .module-section {
+            background: white; border-radius: 12px; padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            margin-bottom: 30px; border-left: 4px solid #006400;
+        }
+        .module-section h3 { color: #004d00; margin-bottom: 15px; }
+        .module-section .duration { color: #666; font-size: 0.9rem; margin-bottom: 15px; }
+        .module-section ul { padding-left: 20px; line-height: 2; }
+        .module-section ul li::marker { color: #006400; }
+
+        .download-section {
+            background: #f8f9fa; border-radius: 12px; padding: 30px; text-align: center;
+            margin-top: 40px;
+        }
+        .download-section .btn-download {
+            display: inline-block; background: #006400; color: white;
+            padding: 12px 30px; border-radius: 8px; text-decoration: none;
+            font-weight: 600; margin: 5px; transition: all 0.3s;
+        }
+        .download-section .btn-download:hover { background: #004d00; transform: translateY(-2px); }
+
+        .social-icon-footer {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 44px; height: 44px; border-radius: 50%;
+            background: rgba(255,255,255,0.05); color: #aaa; font-size: 1.2rem;
+            text-decoration: none; transition: all 0.3s ease; font-weight: 700;
+        }
+        .social-icon-footer:hover { background: rgba(255,255,255,0.15); color: white; transform: translateY(-3px); }
+        .social-icon-footer.linkedin:hover { background: #0077B5; }
+        .social-icon-footer.x:hover { background: #000000; }
+        .social-icon-footer.youtube:hover { background: #FF0000; }
+
+        @media (max-width: 768px) {
+            .content-hero h1 { font-size: 1.8rem; }
+            .module-section { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVIGATION ===== -->
+<nav>
+    <div class="nav-container container">
+        <div class="logo">
+            <img src="africa.png" alt="Africa Value Chain Logo" class="logo-nav">
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <!-- This will be filled by JavaScript -->
+        </ul>
+        <div class="mobile-menu" id="mobileMenu">☰</div>
+    </div>
+</nav>
+
+<!-- Add these scripts before closing </body> -->
+<script src="data/users.js"></script>
+<script src="js/nav-update.js"></script>
+<script>
+    const mobileMenu = document.getElementById('mobileMenu');
+    const navLinks = document.getElementById('navLinks');
+    if (mobileMenu && navLinks) {
+        mobileMenu.addEventListener('click', () => navLinks.classList.toggle('active'));
+    }
+</script>
+
+    <!-- ===== HERO ===== -->
+    <section class="content-hero">
+        <div class="container">
+            <h1 id="course-title">🌊 The River and Lake Principle</h1>
+            <p id="course-subtitle">Managing Change Without Being Changed</p>
+            <a href="dashboard.html" class="logout-btn">← Back to Dashboard</a>
+        </div>
+    </section>
+
+    <!-- ===== COURSE CONTENT ===== -->
+    <section class="section">
+        <div class="container" id="course-content-container">
+            <!-- Content loaded by JavaScript -->
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 50px;">
+                <div>
+                    <img src="africa.png" alt="Africa Value Chain" style="height: 48px; width: auto; margin-bottom: 15px;">
+                    <p>Simplifying sustainability and supply chain excellence across Africa.</p>
+                </div>
+                <div>
+                    <h4 style="color: #90ee90; margin-bottom: 18px;">Quick Links</h4>
+                    <ul style="list-style: none; padding: 0; line-height: 2.4;">
+                        <li><a href="index.html" style="color:#ddd; text-decoration:none;">Home</a></li>
+                        <li><a href="about.html" style="color:#ddd; text-decoration:none;">About</a></li>
+                        <li><a href="services.html" style="color:#ddd; text-decoration:none;">Services</a></li>
+                        <li><a href="insights.html" style="color:#ddd; text-decoration:none;">Insights</a></li>
+                        <li><a href="elearning.html" style="color:#ddd; text-decoration:none;">E-Learning</a></li>
+                        <li><a href="contact.html" style="color:#ddd; text-decoration:none;">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: #90ee90; margin-bottom: 18px;">Contact Us</h4>
+                    <p>📍 Mombasa, Kenya</p>
+                    <p><a href="mailto:africavaluechain@gmail.com" style="color:#ddd; text-decoration:none;">africavaluechain@gmail.com</a></p>
+                </div>
+                <div>
+                    <h4 style="color: #90ee90; margin-bottom: 18px;">Connect With Us</h4>
+                    <div style="display: flex; gap: 12px; font-size: 1.2rem; flex-wrap: wrap;">
+                        <a href="https://www.linkedin.com/in/ninsiima-desire-895103161" target="_blank" rel="noopener noreferrer" class="social-icon-footer linkedin" title="LinkedIn"><span>in</span></a>
+                        <a href="https://x.com/Africa_2026" target="_blank" rel="noopener noreferrer" class="social-icon-footer x" title="X"><span>𝕏</span></a>
+                        <a href="https://youtube.com/@AfricaValueChain" target="_blank" rel="noopener noreferrer" class="social-icon-footer youtube" title="YouTube"><span>▶</span></a>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align:center; padding-top:25px; border-top:1px solid #1a5c1a; font-size:0.9rem;">
+                © 2026 Africa Value Chain. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="data/courses.js"></script>
+    <script>
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navLinks = document.getElementById('navLinks');
+        if (mobileMenu && navLinks) {
+            mobileMenu.addEventListener('click', () => navLinks.classList.toggle('active'));
+        }
+
+        // ============================================================
+        // LOAD COURSE CONTENT
+        // ============================================================
+        function getCourseFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            const slug = params.get('course');
+            return getCourseBySlug(slug) || courses[0];
+        }
+
+        function renderCourseContent() {
+            const course = getCourseFromURL();
+
+            // Update hero
+            document.getElementById('course-title').textContent = `${course.icon} ${course.title}`;
+            document.getElementById('course-subtitle').textContent = course.subtitle;
+
+            const container = document.getElementById('course-content-container');
+
+            let html = '';
+
+            // Modules
+            course.modules.forEach(module => {
+                html += `
+                    <div class="module-section">
+                        <h3>📘 Module ${module.number}: ${module.title}</h3>
+                        <div class="duration">⏱ ${module.duration}</div>
+                        <ul>
+                            ${module.lessons.map(lesson => `<li>${lesson}</li>`).join('')}
+                        </ul>
+                        <div style="margin-top:15px; background:#f0f0f0; border-radius:8px; padding:20px; text-align:center; color:#888;">
+                            🎬 Video content coming soon
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Downloads
+            html += `
+                <div class="download-section">
+                    <h3>📥 Course Resources</h3>
+                    <p style="margin-bottom: 15px;">Download these resources to support your learning journey.</p>
+                    <div>
+                        <a href="#" class="btn-download">📄 Self-Assessment Checklist</a>
+                        <a href="#" class="btn-download">📄 The Six Strategies Card</a>
+                        <a href="#" class="btn-download">📄 Action Plan Template</a>
+                        <a href="#" class="btn-download">📄 Workbook (Full)</a>
+                    </div>
+                </div>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        renderCourseContent();
+    </script>
+</body>
+</html>

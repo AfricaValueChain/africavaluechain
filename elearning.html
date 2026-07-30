@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Learning | Africa Value Chain</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .course-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e8ecf1;
+        }
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 100, 0, 0.1);
+        }
+        .course-card .card-body { padding: 25px; flex: 1; display: flex; flex-direction: column; }
+        .course-card .card-body .btn-learn { margin-top: auto; }
+        .course-card .course-image { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 4rem; color: white; }
+        .course-level {
+            display: inline-block;
+            background: #e6f4e6;
+            color: #006400;
+            font-size: 0.75rem;
+            padding: 3px 14px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            align-self: flex-start;
+        }
+        .course-level.new { background: #ff6b35; color: white; }
+        .course-level.hot { background: #dc3545; color: white; }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #e6f4e6;
+        }
+        .category-header h2 { margin: 0; color: #004d00; }
+        .category-header .icon { font-size: 2rem; }
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .social-icon-footer {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            color: #aaa;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 700;
+        }
+        .social-icon-footer:hover {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            transform: translateY(-3px);
+        }
+        .social-icon-footer.linkedin:hover { background: #0077B5; }
+        .social-icon-footer.x:hover { background: #000000; }
+        .social-icon-footer.youtube:hover { background: #FF0000; }
+
+        @media (max-width: 768px) {
+            .course-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav>
+        <div class="nav-container container">
+            <div class="logo">
+                <img src="africa.png" alt="Africa Value Chain Logo" class="logo-nav">
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="insights.html">Insights</a></li>
+                <li><a href="elearning.html" class="active">E-Learning</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="mobile-menu" id="mobileMenu">☰</div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" style="height:55vh; background: linear-gradient(135deg, #006400, #00a86b); display: flex; align-items: center; justify-content: center; text-align: center;">
+        <div class="container">
+            <h1 style="font-size: 3rem; margin-bottom: 15px;">📚 E-Learning Platform</h1>
+            <p style="font-size: 1.4rem; max-width: 750px; margin: 0 auto;">Practical, Africa-focused courses to build your sustainability and supply chain expertise</p>
+            
+        </div>
+    </section>
+
+    <!-- ===== COURSES ===== -->
+    <section class="section" style="background-color: #f8f9fa;">
+        <div class="container">
+
+            <!-- ===== SUPPLY CHAIN MANAGEMENT ===== -->
+            <div class="category-header">
+                <span class="icon">🔗</span>
+                <h2>Supply Chain Management</h2>
+            </div>
+            <div class="course-grid">
+
+                <!-- River and Lake Course -->
+                <div class="course-card">
+                    <div class="course-image" style="background: linear-gradient(135deg, #0A3D3B, #006400);">🌊</div>
+                    <div class="card-body">
+                        <span class="course-level new">🔥 New Course</span>
+                        <h3>The River and Lake Principle</h3>
+                        <p>Managing Change Without Being Changed — learn why change agents get absorbed and how to stay fresh.</p>
+                        <ul style="padding-left:20px; line-height:2; font-size:0.92rem; color:#444;">
+                            <li>6 comprehensive modules</li>
+                            <li>Self-assessment &amp; action planning</li>
+                            <li>Implementation support network</li>
+                        </ul>
+                        <a href="river-lake-course.html" class="btn btn-learn" style="text-align:center;">Learn More →</a>
+                    </div>
+                </div>
+
+                <!-- Sustainable Supply Chain -->
+                <div class="course-card">
+                    <div class="course-image" style="background: linear-gradient(135deg, #006400, #00a86b);">🚚</div>
+                    <div class="card-body">
+                        <span class="course-level">Intermediate</span>
+                        <h3>Sustainable Supply Chain &amp; Global Logistics</h3>
+                        <p>Build resilient supply chains with focus on inventory management, risk reduction, and sustainability.</p>
+                        <ul style="padding-left:20px; line-height:2; font-size:0.92rem; color:#444;">
+                            <li>Inventory &amp; logistics optimization</li>
+                            <li>Root cause analysis</li>
+                            <li>Supplier sustainability</li>
+                        </ul>
+                        <a href="#" class="btn" style="background:#ccc; color:#888; cursor:not-allowed; text-align:center;">Coming Soon</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ===== CARBON ACCOUNTING ===== -->
+            <div class="category-header">
+                <span class="icon">🌍</span>
+                <h2>Carbon Accounting &amp; Management</h2>
+            </div>
+            <div class="course-grid">
+
+                <div class="course-card">
+                    <div class="course-image" style="background: linear-gradient(135deg, #006400, #00a86b);">📊</div>
+                    <div class="card-body">
+                        <span class="course-level">Beginner to Intermediate</span>
+                        <h3>Carbon Accounting &amp; Reporting Using GHG Protocol</h3>
+                        <p>Master corporate carbon accounting with practical African examples and ready-to-use templates.</p>
+                        <ul style="padding-left:20px; line-height:2; font-size:0.92rem; color:#444;">
+                            <li>Scope 1, 2 &amp; 3 emissions</li>
+                            <li>GHG Protocol Corporate Standard</li>
+                            <li>Reporting &amp; verification</li>
+                        </ul>
+                        <a href="#" class="btn" style="background:#ccc; color:#888; cursor:not-allowed; text-align:center;">Coming Soon</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ===== ESG & COMPLIANCE ===== -->
+            <div class="category-header">
+                <span class="icon">📋</span>
+                <h2>ESG &amp; Compliance</h2>
+            </div>
+            <div class="course-grid">
+
+                <div class="course-card">
+                    <div class="course-image" style="background: linear-gradient(135deg, #006400, #00a86b);">✅</div>
+                    <div class="card-body">
+                        <span class="course-level">All Levels</span>
+                        <h3>ESG Compliance &amp; Reporting for African Organizations</h3>
+                        <p>Understand ESG frameworks and learn how to implement them effectively in the African context.</p>
+                        <ul style="padding-left:20px; line-height:2; font-size:0.92rem; color:#444;">
+                            <li>ESG principles and metrics</li>
+                            <li>Regulatory requirements</li>
+                            <li>Practical implementation</li>
+                        </ul>
+                        <a href="#" class="btn" style="background:#ccc; color:#888; cursor:not-allowed; text-align:center;">Coming Soon</a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== WHY CHOOSE US ===== -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Why Learn With Africa Value Chain?</h2>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:30px; text-align:center;">
+                <div><div style="font-size:2.5rem; margin-bottom:10px;">🌍</div><h3 style="color:#006400;">Africa-Focused Content</h3><p>Real case studies and solutions designed for African businesses.</p></div>
+                <div><div style="font-size:2.5rem; margin-bottom:10px;">📚</div><h3 style="color:#006400;">Practical &amp; Actionable</h3><p>Downloadable templates and tools you can apply immediately.</p></div>
+                <div><div style="font-size:2.5rem; margin-bottom:10px;">⏱</div><h3 style="color:#006400;">Self-Paced Learning</h3><p>Learn anytime, anywhere at your own speed.</p></div>
+                <div><div style="font-size:2.5rem; margin-bottom:10px;">🤝</div><h3 style="color:#006400;">Implementation Support</h3><p>Connect with peers and get ongoing guidance.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="section" style="background-color: #006400; color: white; text-align: center;">
+        <div class="container">
+            <h2 style="color: white;">Ready to Build Your Expertise?</h2>
+            <p style="font-size: 1.2rem; max-width: 650px; margin: 20px auto;">Start your learning journey today.</p>
+            <a href="contact.html" class="btn-white">Get in Touch</a>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 50px;">
+                <div>
+                    <img src="africa.png" alt="Africa Value Chain" style="height:48px; margin-bottom:15px;">
+                    <p>Simplifying sustainability and supply chain excellence across Africa.</p>
+                </div>
+                <div>
+                    <h4 style="color:#90ee90; margin-bottom:18px;">Quick Links</h4>
+                    <ul style="list-style:none; padding:0; line-height:2.4;">
+                        <li><a href="index.html" style="color:#ddd; text-decoration:none;">Home</a></li>
+                        <li><a href="about.html" style="color:#ddd; text-decoration:none;">About</a></li>
+                        <li><a href="services.html" style="color:#ddd; text-decoration:none;">Services</a></li>
+                        <li><a href="insights.html" style="color:#ddd; text-decoration:none;">Insights</a></li>
+                        <li><a href="elearning.html" style="color:#ddd; text-decoration:none;">E-Learning</a></li>
+                        <li><a href="contact.html" style="color:#ddd; text-decoration:none;">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color:#90ee90; margin-bottom:18px;">Contact Us</h4>
+                    <p>📍 Mombasa, Kenya</p>
+                    <p><a href="mailto:africavaluechain@gmail.com" style="color:#ddd; text-decoration:none;">africavaluechain@gmail.com</a></p>
+                </div>
+                <div>
+                    <h4 style="color:#90ee90; margin-bottom:18px;">Connect With Us</h4>
+                    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                        <a href="https://www.linkedin.com/in/ninsiima-desire-895103161" target="_blank" class="social-icon-footer linkedin"><span>in</span></a>
+                        <a href="https://x.com/Africa_2026" target="_blank" class="social-icon-footer x"><span>𝕏</span></a>
+                        <a href="https://youtube.com/@AfricaValueChain" target="_blank" class="social-icon-footer youtube"><span>▶</span></a>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align:center; padding-top:20px; border-top:1px solid #1a5c1a; font-size:0.9rem;">
+                © 2026 Africa Value Chain. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navLinks = document.getElementById('navLinks');
+        if (mobileMenu && navLinks) {
+            mobileMenu.addEventListener('click', () => navLinks.classList.toggle('active'));
+        }
+    </script>
+</body>
+</html>

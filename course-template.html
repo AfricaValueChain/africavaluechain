@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="course-title">Course | Africa Value Chain</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .course-hero {
+            background: linear-gradient(135deg, #0A3D3B, #006400, #00a86b);
+            color: white;
+            padding: 60px 0;
+        }
+        .course-hero .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 6px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        .course-hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+        .course-hero .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+        }
+        .course-section { padding: 60px 0; }
+        .course-section:nth-child(even) { background-color: #f8f9fa; }
+        .course-section h2 { font-size: 2rem; color: #006400; margin-bottom: 30px; }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+
+        .module-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-left: 4px solid #006400;
+            transition: transform 0.3s ease;
+        }
+        .module-card:hover { transform: translateY(-5px); }
+        .module-card .module-number {
+            display: inline-block;
+            background: #e6f4e6;
+            color: #006400;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .module-card .time { color: #666; font-size: 0.85rem; margin-top: 10px; }
+        .module-card ul { padding-left: 18px; margin: 10px 0; }
+        .module-card ul li { margin-bottom: 5px; font-size: 0.95rem; }
+
+        .pricing-box {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .pricing-box .price { font-size: 3rem; font-weight: 700; color: #006400; margin: 20px 0; }
+        .pricing-box .price span { font-size: 1.2rem; font-weight: 400; color: #666; }
+        .pricing-box ul { list-style: none; padding: 0; text-align: left; margin: 20px 0; }
+        .pricing-box ul li { padding: 8px 0; border-bottom: 1px solid #eee; }
+        .pricing-box ul li:last-child { border-bottom: none; }
+        .pricing-box ul li::before { content: "✅ "; }
+
+        .btn-primary {
+            display: inline-block;
+            background: #006400;
+            color: white;
+            padding: 16px 50px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover {
+            background: #008000;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 100, 0, 0.3);
+        }
+
+        .guarantee-box {
+            background: #e6f4e6;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            border: 2px dashed #006400;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .social-icon-footer {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            color: #aaa;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 700;
+        }
+        .social-icon-footer:hover {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            transform: translateY(-3px);
+        }
+        .social-icon-footer.linkedin:hover { background: #0077B5; }
+        .social-icon-footer.x:hover { background: #000000; }
+        .social-icon-footer.youtube:hover { background: #FF0000; }
+
+        @media (max-width: 768px) {
+            .course-hero h1 { font-size: 2rem; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .pricing-box { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVIGATION ===== -->
+<nav>
+    <div class="nav-container container">
+        <div class="logo">
+            <img src="africa.png" alt="Africa Value Chain Logo" class="logo-nav">
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <!-- This will be filled by JavaScript -->
+        </ul>
+        <div class="mobile-menu" id="mobileMenu">☰</div>
+    </div>
+</nav>
+
+<!-- Add these scripts before closing </body> -->
+<script src="data/users.js"></script>
+<script src="js/nav-update.js"></script>
+<script>
+    const mobileMenu = document.getElementById('mobileMenu');
+    const navLinks = document.getElementById('navLinks');
+    if (mobileMenu && navLinks) {
+        mobileMenu.addEventListener('click', () => navLinks.classList.toggle('active'));
+    }
+</script>
+
+    <!-- ===== COURSE HERO ===== -->
+    <section class="course-hero" id="course-hero">
+        <div class="container">
+            <div class="badge" id="course-badge">🔥 New Course</div>
+            <h1 id="course-title-display">Course Title</h1>
+            <p class="subtitle" id="course-subtitle">Course Subtitle</p>
+            <p style="max-width: 600px; margin: 20px 0 30px; opacity: 0.9;" id="course-excerpt">Course excerpt goes here.</p>
+            <a href="members.html" class="btn-primary" id="enroll-btn">Enroll Now →</a>
+        </div>
+    </section>
+
+    <!-- ===== COURSE CONTENT ===== -->
+    <div id="course-content"></div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 50px;">
+                <div>
+                    <img src="africa.png" alt="Africa Value Chain" style="height: 48px; width: auto; margin-bottom: 15px;">
+                    <p>Simplifying sustainability and supply chain excellence across Africa.</p>
+                </div>
+                <div>
+                    <h4 style="color: #90ee90; margin-bottom: 18px;">Quick Links</h4>
+                    <ul style="list-style: none; padding: 0; line-height: 2.4;">
+                        <li><a href="index.html" style="color:#ddd; text-decoration:none;">Home</a></li>
+                        <li><a href="about.html" style="color:#ddd; text-decoration:none;">About</a></li>
+                        <li><a href="services.html" style="color:#ddd; text-decoration:none;">Services</a></li>
+                        <li><a href="insights.html" style="color:#ddd; text-decoration:none;">Insights</a></li>
+                        <li><a href="elearning.html" style="color:#ddd; text-decoration:none;">E-Learning</a></li>
+                        <li><a href="contact.html" style="color:#ddd; text-decoration:none;">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: #90ee90; margin-bottom: 18px;">Contact Us</h4>
+                    <p>📍 Mombasa, Kenya</p>
+                    <p><a href="mailto:africavaluechain@gmail.com" style="color:#ddd; text-decoration:none;">africavaluechain@gmail.com</a></p>
+                </div>
+                <div>
+                    <h4 style="color: #90ee90; margin-bottom: 18px;">Connect With Us</h4>
+                    <div style="display: flex; gap: 12px; font-size: 1.2rem; flex-wrap: wrap;">
+                        <a href="https://www.linkedin.com/in/ninsiima-desire-895103161" target="_blank" rel="noopener noreferrer" class="social-icon-footer linkedin" title="LinkedIn"><span>in</span></a>
+                        <a href="https://x.com/Africa_2026" target="_blank" rel="noopener noreferrer" class="social-icon-footer x" title="X"><span>𝕏</span></a>
+                        <a href="https://youtube.com/@AfricaValueChain" target="_blank" rel="noopener noreferrer" class="social-icon-footer youtube" title="YouTube"><span>▶</span></a>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align:center; padding-top:25px; border-top:1px solid #1a5c1a; font-size:0.9rem;">
+                © 2026 Africa Value Chain. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="data/courses.js"></script>
+    <script>
+        // Mobile menu toggle
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navLinks = document.getElementById('navLinks');
+        if (mobileMenu && navLinks) {
+            mobileMenu.addEventListener('click', () => navLinks.classList.toggle('active'));
+        }
+
+        // ============================================================
+        // LOAD COURSE DATA FROM URL PARAMETER
+        // ============================================================
+        function getCourseFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            const slug = params.get('course');
+            return getCourseBySlug(slug) || courses[0];
+        }
+
+        function renderCourse() {
+            const course = getCourseFromURL();
+
+            // Update page title
+            document.getElementById('course-title').textContent = `${course.title} | Africa Value Chain`;
+
+            // Hero section
+            document.getElementById('course-title-display').textContent = course.title;
+            document.getElementById('course-subtitle').textContent = course.subtitle;
+            document.getElementById('course-excerpt').textContent = course.excerpt;
+
+            // Enroll button with course ID
+            const enrollBtn = document.getElementById('enroll-btn');
+            enrollBtn.href = `members.html?course=${course.id}&price=${course.price}`;
+            enrollBtn.textContent = `Enroll Now → $${course.price} USD`;
+
+            // Course content
+            const container = document.getElementById('course-content');
+
+            let html = '';
+
+            // Description & What You'll Learn
+            html += `
+                <section class="course-section">
+                    <div class="container">
+                        <div class="grid-2">
+                            <div>
+                                <h2>About This Course</h2>
+                                ${course.description}
+                            </div>
+                            <div>
+                                <h2>What You'll Learn</h2>
+                                <ul style="font-size:1.05rem; line-height:2.2;">
+                                    ${course.whatYouLearn.map(item => `<li>✅ ${item}</li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+
+            // Modules
+            html += `
+                <section class="course-section" style="background-color:#f8f9fa;">
+                    <div class="container">
+                        <h2>Course Curriculum</h2>
+                        <div class="grid-2">
+                            ${course.modules.map(module => `
+                                <div class="module-card">
+                                    <span class="module-number">Module ${module.number}</span>
+                                    <h4>${module.title}</h4>
+                                    <ul>
+                                        ${module.lessons.map(lesson => `<li>${lesson}</li>`).join('')}
+                                    </ul>
+                                    <div class="time">⏱ ${module.duration}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </section>
+            `;
+
+            // Pricing
+            html += `
+                <section class="course-section" id="enroll">
+                    <div class="container">
+                        <h2>Your Investment</h2>
+                        <div class="pricing-box">
+                            <div class="price">$${course.price} <span>USD</span></div>
+                            <ul>
+                                ${course.includes.map(item => `<li>${item}</li>`).join('')}
+                            </ul>
+                            <a href="members.html?course=${course.id}&price=${course.price}" class="btn-primary" style="width:100%; text-align:center; padding:16px;">
+                                Enroll Now →
+                            </a>
+                        </div>
+                        <div style="margin-top: 30px;">
+                            <div class="guarantee-box">
+                                <div style="font-size: 3rem; margin-bottom: 10px;">🛡️</div>
+                                <h3 style="color: #006400; margin-bottom: 10px;">Money-Back Guarantee</h3>
+                                <p>If you don't find this course valuable within 30 days, we'll refund your full fee—<strong>no questions asked</strong>.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        // Initialize
+        renderCourse();
+    </script>
+
+</body>
+</html>
