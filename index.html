@@ -6,7 +6,61 @@
     <title>Africa Value Chain | Simplifying Sustainability & Supply Chain Excellence</title>
     <link rel="stylesheet" href="css/style.css">
     <style>
-        /* ===== SOCIAL ICONS ===== */
+        .hero-home {
+            min-height: 80vh;
+            background: linear-gradient(135deg, #006400, #00a86b);
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+        .hero-home .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .hero-home h1 {
+            font-size: 3.2rem;
+            margin-bottom: 15px;
+        }
+        .hero-home .tagline {
+            font-size: 1.4rem;
+            font-style: italic;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        .hero-home p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+        .hero-home .logo-hero {
+            width: 200px;
+            margin-bottom: 20px;
+        }
+        .hero-home .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-outline-white {
+            display: inline-block;
+            background: transparent;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid white;
+            transition: all 0.3s;
+        }
+        .btn-outline-white:hover {
+            background: white;
+            color: #006400;
+            transform: translateY(-3px);
+        }
+
         .social-icon-footer {
             display: inline-flex;
             align-items: center;
@@ -30,191 +84,20 @@
         .social-icon-footer.x:hover { background: #000000; }
         .social-icon-footer.youtube:hover { background: #FF0000; }
 
-        /* ===== HERO ===== */
-        .hero-home {
-            background: linear-gradient(135deg, #006400, #00a86b);
-            color: white;
-            padding: 100px 0;
-            text-align: center;
-        }
-        .hero-home h1 {
-            font-size: 3.2rem;
-            margin-bottom: 20px;
-        }
-        .hero-home p {
-            font-size: 1.3rem;
-            max-width: 700px;
-            margin: 0 auto 30px;
-            opacity: 0.9;
-        }
-        .hero-home .btn-hero {
-            display: inline-block;
-            background: white;
-            color: #006400;
-            padding: 16px 40px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 1.1rem;
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-        .hero-home .btn-hero:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-
-        /* ===== FEATURES ===== */
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            margin-top: 30px;
-        }
-        .feature-card {
-            background: white;
-            padding: 35px 25px;
-            border-radius: 12px;
-            text-align: center;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
-            transition: all 0.3s ease;
-            border: 1px solid #e8ecf1;
-        }
-        .feature-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 35px rgba(0, 100, 0, 0.1);
-            border-color: #006400;
-        }
-        .feature-card .icon {
-            font-size: 3rem;
-            margin-bottom: 15px;
-        }
-        .feature-card h3 {
-            color: #004d00;
-            margin-bottom: 10px;
-        }
-        .feature-card p {
-            color: #555;
-            line-height: 1.7;
-        }
-
-        /* ===== COURSE PREVIEW ===== */
-        .course-preview-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 30px;
-            margin-top: 30px;
-        }
-        .course-preview-card {
-            background: white;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
-            transition: all 0.3s ease;
-            border: 1px solid #e8ecf1;
-        }
-        .course-preview-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 35px rgba(0, 100, 0, 0.1);
-        }
-        .course-preview-card .course-image {
-            height: 180px;
-            background: linear-gradient(135deg, #006400, #00a86b);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 4rem;
-            color: white;
-        }
-        .course-preview-card .course-body {
-            padding: 25px;
-        }
-        .course-preview-card .course-body .badge {
-            display: inline-block;
-            background: #ff6b35;
-            color: white;
-            font-size: 0.75rem;
-            padding: 3px 12px;
-            border-radius: 20px;
-            font-weight: 600;
-            margin-bottom: 10px;
-        }
-        .course-preview-card .course-body h3 {
-            color: #004d00;
-            margin-bottom: 8px;
-            font-size: 1.15rem;
-        }
-        .course-preview-card .course-body p {
-            color: #555;
-            font-size: 0.95rem;
-            line-height: 1.7;
-            margin-bottom: 15px;
-        }
-        .course-preview-card .course-body .btn-learn {
-            display: inline-block;
-            background: #006400;
-            color: white;
-            padding: 10px 24px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: all 0.3s ease;
-        }
-        .course-preview-card .course-body .btn-learn:hover {
-            background: #004d00;
-            transform: translateY(-2px);
-        }
-
-        /* ===== CTA ===== */
-        .cta-section {
-            background: linear-gradient(135deg, #006400, #00a86b);
-            color: white;
-            text-align: center;
-            padding: 70px 20px;
-        }
-        .cta-section h2 {
-            font-size: 2.4rem;
-            margin-bottom: 15px;
-        }
-        .cta-section p {
-            font-size: 1.2rem;
-            max-width: 650px;
-            margin: 0 auto 30px;
-            opacity: 0.9;
-        }
-        .cta-section .btn-cta {
-            display: inline-block;
-            background: white;
-            color: #006400;
-            padding: 16px 40px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 1.1rem;
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-        .cta-section .btn-cta:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-
-        /* ===== RESPONSIVE ===== */
         @media (max-width: 768px) {
             .hero-home h1 { font-size: 2.2rem; }
-            .hero-home p { font-size: 1.1rem; }
-            .cta-section h2 { font-size: 1.8rem; }
-            .features-grid { grid-template-columns: 1fr; }
-            .course-preview-grid { grid-template-columns: 1fr; }
+            .hero-home .tagline { font-size: 1.1rem; }
+            .hero-home p { font-size: 1rem; }
+            .hero-home .btn-group { flex-direction: column; align-items: center; }
         }
     </style>
 </head>
 <body>
 
-    <!-- ===== NAVIGATION (FIXED) ===== -->
+    <!-- ===== NAVIGATION ===== -->
     <nav>
         <div class="nav-container container">
             <div class="logo">
-                <!-- LOGO PATH FIXED -->
                 <img src="africa.png" alt="Africa Value Chain Logo" class="logo-nav">
             </div>
             <ul class="nav-links" id="navLinks">
@@ -231,72 +114,15 @@
 
     <!-- ===== HERO ===== -->
     <section class="hero-home">
-        <div class="container">
-            <h1>Simplifying Sustainability &amp; Supply Chain Excellence across Africa</h1>
-            <p>We bridge the gap between policy makers, implementers, and executors across African value chains.</p>
-            <a href="services.html" class="btn-hero">Explore Our Services →</a>
-        </div>
-    </section>
-
-    <!-- ===== FEATURES ===== -->
-    <section class="section">
-        <div class="container">
-            <h2 class="section-title">What We Do</h2>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="icon">📊</div>
-                    <h3>Carbon Accounting &amp; Reporting</h3>
-                    <p>Master corporate carbon accounting with practical African examples and GHG Protocol frameworks.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="icon">🔗</div>
-                    <h3>Sustainable Supply Chains</h3>
-                    <p>Build resilient supply chains with focus on inventory management, risk reduction, and sustainability.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="icon">📋</div>
-                    <h3>ESG &amp; Regulatory Compliance</h3>
-                    <p>Understand ESG frameworks and implement them effectively in the African context.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="icon">🛡️</div>
-                    <h3>Risk Management &amp; Root Cause Analysis</h3>
-                    <p>Identify and mitigate supply chain risks with practical, proven methodologies.</p>
-                </div>
+        <div class="container hero-content">
+            <img src="africa.png" alt="Africa Value Chain Logo" class="logo-hero">
+            <h1>Africa Value Chain</h1>
+            <p class="tagline">"We all have a role to play. Take position."</p>
+            <p>Simplifying sustainability and supply chain excellence across Africa.</p>
+            <div class="btn-group">
+                <a href="about.html" class="btn">Learn More About Us</a>
+                <a href="services.html" class="btn-outline-white">Our Services</a>
             </div>
-        </div>
-    </section>
-
-    <!-- ===== COURSE PREVIEW ===== -->
-    <section class="section" style="background-color: #f8f9fa;">
-        <div class="container">
-            <h2 class="section-title">Featured Course</h2>
-            <div class="course-preview-grid">
-
-                <!-- Course Card -->
-                <div class="course-preview-card" style="max-width: 400px; margin: 0 auto;">
-                    <div class="course-image">🌊</div>
-                    <div class="course-body">
-                        <span class="badge">🔥 New Course</span>
-                        <h3>The River and Lake Principle</h3>
-                        <p>Managing Change Without Being Changed — learn why change agents get absorbed and how to stay fresh.</p>
-                        <a href="river-lake-course.html" class="btn-learn">Learn More →</a>
-                    </div>
-                </div>
-
-            </div>
-            <div style="text-align: center; margin-top: 30px;">
-                <a href="elearning.html" class="btn">View All Courses →</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== CTA ===== -->
-    <section class="cta-section">
-        <div class="container">
-            <h2>Ready to Build a Resilient Supply Chain?</h2>
-            <p>Let's work together to simplify sustainability and drive operational excellence across Africa.</p>
-            <a href="contact.html" class="btn-cta">Get In Touch</a>
         </div>
     </section>
 
@@ -304,17 +130,13 @@
     <footer>
         <div class="container">
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 50px;">
-
-                <!-- Brand -->
                 <div>
-                    <img src="africa.png" alt="Africa Value Chain" style="height: 48px; width: auto; margin-bottom: 15px;">
+                    <img src="africa.png" alt="Africa Value Chain" style="height:48px; margin-bottom:15px;">
                     <p>Simplifying sustainability and supply chain excellence across Africa.</p>
                 </div>
-
-                <!-- Quick Links -->
                 <div>
-                    <h4 style="color: #90ee90; margin-bottom: 18px;">Quick Links</h4>
-                    <ul style="list-style: none; padding: 0; line-height: 2.4;">
+                    <h4 style="color:#90ee90; margin-bottom:18px;">Quick Links</h4>
+                    <ul style="list-style:none; padding:0; line-height:2.4;">
                         <li><a href="index.html" style="color:#ddd; text-decoration:none;">Home</a></li>
                         <li><a href="about.html" style="color:#ddd; text-decoration:none;">About</a></li>
                         <li><a href="services.html" style="color:#ddd; text-decoration:none;">Services</a></li>
@@ -323,41 +145,26 @@
                         <li><a href="contact.html" style="color:#ddd; text-decoration:none;">Contact</a></li>
                     </ul>
                 </div>
-
-                <!-- Contact -->
                 <div>
-                    <h4 style="color: #90ee90; margin-bottom: 18px;">Contact Us</h4>
+                    <h4 style="color:#90ee90; margin-bottom:18px;">Contact Us</h4>
                     <p>📍 Mombasa, Kenya</p>
                     <p><a href="mailto:africavaluechain@gmail.com" style="color:#ddd; text-decoration:none;">africavaluechain@gmail.com</a></p>
                 </div>
-
-                <!-- Social -->
                 <div>
-                    <h4 style="color: #90ee90; margin-bottom: 18px;">Connect With Us</h4>
-                    <div style="display: flex; gap: 12px; font-size: 1.2rem; flex-wrap: wrap;">
-                        <a href="https://www.linkedin.com/in/ninsiima-desire-895103161" target="_blank" rel="noopener noreferrer" class="social-icon-footer linkedin" title="LinkedIn">
-                            <span>in</span>
-                        </a>
-                        <a href="https://x.com/Africa_2026" target="_blank" rel="noopener noreferrer" class="social-icon-footer x" title="X">
-                            <span>𝕏</span>
-                        </a>
-                        <a href="https://youtube.com/@AfricaValueChain" target="_blank" rel="noopener noreferrer" class="social-icon-footer youtube" title="YouTube">
-                            <span>▶</span>
-                        </a>
+                    <h4 style="color:#90ee90; margin-bottom:18px;">Connect With Us</h4>
+                    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                        <a href="https://www.linkedin.com/in/ninsiima-desire-895103161" target="_blank" class="social-icon-footer linkedin"><span>in</span></a>
+                        <a href="https://x.com/Africa_2026" target="_blank" class="social-icon-footer x"><span>𝕏</span></a>
+                        <a href="https://youtube.com/@AfricaValueChain" target="_blank" class="social-icon-footer youtube"><span>▶</span></a>
                     </div>
-                    <p style="color: #888; font-size: 0.85rem; margin-top: 15px;">
-                        Subscribe for practical supply chain insights.
-                    </p>
                 </div>
-
             </div>
-            <div style="text-align:center; padding-top:25px; border-top:1px solid #1a5c1a; font-size:0.9rem;">
+            <div style="text-align:center; padding-top:20px; border-top:1px solid #1a5c1a; font-size:0.9rem;">
                 © 2026 Africa Value Chain. All Rights Reserved.
             </div>
         </div>
     </footer>
 
-    <!-- ===== SCRIPTS ===== -->
     <script>
         const mobileMenu = document.getElementById('mobileMenu');
         const navLinks = document.getElementById('navLinks');
